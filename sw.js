@@ -1,5 +1,5 @@
-const CACHE_NAME = 'waon-analyzer-shell-v21';
-const APP_SHELL = ['', 'index.html', 'analyzer.html', 'style.css?v=14', 'app.js?v=16', 'manifest.webmanifest', 'icons/harmonia.svg?v=2', 'icons/harmonia-192.png?v=2', 'icons/harmonia-512.png?v=2', 'icons/apple-touch-icon.png?v=2'].map(path => new URL(path, self.registration.scope).toString());
+const CACHE_NAME = 'waon-analyzer-shell-v22';
+const APP_SHELL = ['', 'index.html', 'analyzer.html', 'style.css?v=15', 'app.js?v=17', 'manifest.webmanifest', 'icons/harmonia.svg?v=2', 'icons/harmonia-192.png?v=2', 'icons/harmonia-512.png?v=2', 'icons/apple-touch-icon.png?v=2'].map(path => new URL(path, self.registration.scope).toString());
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));

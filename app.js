@@ -33,6 +33,14 @@ const CHORDS = [
   { iv: [0, 7], name: 'パワーコード', symbol: '5', family: 'power', text: '3度を含まないため、長調・短調の色は確定しません。' }
 ];
 
+const NOTE_READINGS = { C:'ツェー', Cis:'ツィス', D:'デー', Es:'エス', E:'エー', F:'エフ', Fis:'フィス', G:'ゲー', As:'アス', A:'アー', B:'ベー（B♭）', H:'ハー（B♮）' };
+const CHORD_READINGS = {
+  '':'ドゥア', m:'モール', m9:'マイナー・ナインス', maj9:'メジャー・ナインス', '9':'ナインス', '11':'イレブンス', '6/9':'シックス・ナイン',
+  dim7:'ディミニッシュ・セブンス', 'm7♭5':'マイナー・セブン・フラット・ファイブ', m7:'マイナー・セブンス', 'm(maj7)':'マイナー・メジャー・セブンス',
+  '7':'セブンス', maj7:'メジャー・セブンス', '6':'シックス', m6:'マイナー・シックス', '7♭5':'セブン・フラット・ファイブ',
+  '7♯5':'セブン・シャープ・ファイブ', dim:'ディミニッシュ', aug:'オーギュメント', add9:'アド・ナイン', sus4:'サス・フォー', sus2:'サス・ツー', '5':'ファイブ'
+};
+
 const KEYS = [
   ['C','C major',0,'major'],['G','G major',7,'major'],['D','D major',2,'major'],['A','A major',9,'major'],['E','E major',4,'major'],['B','B major',11,'major'],['F♯','F♯ major',6,'major'],
   ['F','F major',5,'major'],['B♭','B♭ major',10,'major'],['E♭','E♭ major',3,'major'],['A♭','A♭ major',8,'major'],['D♭','D♭ major',1,'major'],['G♭','G♭ major',6,'major'],
@@ -215,6 +223,13 @@ function chordTitle(root,chord,bass=null) {
   return `${rootName}${quality}${slash}`;
 }
 
+function chordPronunciation(root,chord,bass=null) {
+  const rootName = germanName(root);
+  const suffix = CHORD_READINGS[chord.symbol] || chord.name;
+  const bassText = bass !== null && bass !== root ? `、最低音は${NOTE_READINGS[germanName(bass)]}` : '';
+  return `${NOTE_READINGS[rootName]}・${suffix}${bassText}`;
+}
+
 function intervalName(interval,chord=null) {
   if (['dim','dim7','m7♭5','7♭5'].includes(chord?.symbol) && interval === 6) return '減5度';
   if ((chord?.symbol === 'aug' || chord?.symbol === '7♯5') && interval === 8) return '増5度';
@@ -270,9 +285,17 @@ function render() {
   const bass = $('bassSelect').value === '' ? null : Number($('bassSelect').value);
   const intervals = pcs.map(pc => mod(pc-root));
   let title = chord ? chordTitle(root,chord,bass) : pcs.length < 3 ? `${germanName(root)}を基準にした2音` : '和音候補を確認';
-  if (ambiguous) title = candidates.map(item => chordTitle(item.root,item.chord)).join(' または ') + '（候補）';
+  let reading = chord ? chordPronunciation(root,chord,bass) : '';
+  if (ambiguous) {
+    title = candidates.map(item => chordTitle(item.root,item.chord)).join(' または ') + '（候補）';
+    reading = candidates.map(item => chordPronunciation(item.root,item.chord)).join('、または');
+  }
   $('chordName').textContent = title;
   $('mobileChord').textContent = title;
+  $('chordReading').textContent = reading ? `読み：${reading}` : '';
+  $('mobileChordReading').textContent = reading ? `読み：${reading}` : '';
+  $('chordReading').hidden = !reading;
+  $('mobileChordReading').hidden = !reading;
   $('mobileResult').hidden = false;
   $('qualityBadge').textContent = ambiguous ? '根音候補あり' : chord ? chord.name : pcs.length < 3 ? '音程を表示' : '和音候補なし';
   $('qualityBadge').classList.toggle('active',!!chord && !ambiguous);
@@ -317,6 +340,10 @@ function emptyResult() {
   $('rootPicker').hidden = true;
   $('mobileResult').hidden = true;
   $('chordName').textContent = '音を選ぶと、ここに和音が表示されます';
+  $('chordReading').textContent = '';
+  $('mobileChordReading').textContent = '';
+  $('chordReading').hidden = true;
+  $('mobileChordReading').hidden = true;
   $('qualityBadge').textContent = '待機中';
   $('qualityBadge').classList.remove('active');
   $('chordSummary').textContent = '2つ以上の音名を選ぶと和音を調べられます。';

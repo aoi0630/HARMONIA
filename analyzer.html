@@ -26,7 +26,7 @@
   <link rel="icon" href="icons/harmonia.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
   <title>和音アナライザー｜吹奏楽の和音・音合わせ</title>
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
   <header class="topbar">
@@ -46,7 +46,7 @@
         <p class="hint">各奏者が鳴らしている音をドイツ音名で選びます。同じ音名の人が複数いても、選ぶのは1回で大丈夫です。BはB♭、HはB♮です。</p>
         <div class="note-grid" id="noteGrid" aria-label="音を選択"></div>
         <div class="selected-row"><div class="selected-title">選択中 <span id="noteCount">0音</span></div><div id="selectedNotes" class="selected-notes"><span class="empty">まだ音が選ばれていません</span></div></div>
-        <div class="mobile-result" id="mobileResult" hidden><span class="step">和音候補</span><strong id="mobileChord">—</strong><button id="jumpToResult">分析を見る</button></div>
+        <div class="mobile-result" id="mobileResult" hidden><span class="step">和音候補</span><span class="mobile-chord-copy"><strong id="mobileChord">—</strong><small class="mobile-chord-reading" id="mobileChordReading" hidden></small></span><button id="jumpToResult">分析を見る</button></div>
         <label class="root-picker" id="rootPicker" hidden>根音の候補<select id="rootSelect"><option value="auto">自動で探す</option></select></label>
         <details class="advanced-controls">
           <summary>調性・最低音を指定（任意）</summary>
@@ -59,7 +59,7 @@
       </section>
 
       <section class="panel result-panel" id="resultPanel" aria-live="polite">
-        <div class="result-top"><div><span class="step">和音候補</span><h2 id="chordName">音を選ぶと、ここに和音が表示されます</h2></div><span class="quality-badge" id="qualityBadge">入力待ち</span></div>
+        <div class="result-top"><div><span class="step">和音候補</span><h2 id="chordName">音を選ぶと、ここに和音が表示されます</h2><p class="chord-reading" id="chordReading" hidden></p></div><span class="quality-badge" id="qualityBadge">入力待ち</span></div>
         <p id="chordSummary" class="chord-summary">2つ以上の音名を選ぶと和音を調べられます。</p>
         <div class="key-analysis" id="keyAnalysis" hidden></div>
         <div class="sound-map" id="soundMap"><div class="sound-empty">各音の和音内での役割を表示します。</div></div>
@@ -86,6 +86,6 @@
   <footer><span>和音アナライザー</span><span class="footer-note">選択した音は端末内で分析します。</span><button id="shareBtn" class="footer-share" type="button">このツールを共有</button></footer>
   <dialog id="helpDialog"><button class="dialog-close" id="closeHelp" aria-label="閉じる">×</button><span class="step">使い方</span><h2>和音アナライザーの使い方</h2><ol><li>各奏者から、合奏で鳴っている音をドイツ音名で聞きます。</li><li>伝えられた音を選びます。同じ音名が複数人いても1回で大丈夫です。</li><li>和音候補が出たらカードを開き、各音の役割と、和音別のピッチ・音色の目安を確認します。</li><li>結果は候補です。曲の調や前後の和音とも照らし合わせてください。</li></ol><p>BはB♭、HはB♮です。オクターブは区別しません。</p></dialog>
   <dialog id="installDialog"><button class="dialog-close" id="closeInstall" aria-label="閉じる">×</button><span class="step"></span><h2>ホーム画面に追加</h2><div id="installInstructions" class="install-instructions"></div><p class="install-footnote">追加後はアイコンからすぐ開けます。初回アクセス後は、ネット接続が不安定な場所でも基本画面を表示できます。</p><button id="installAction" class="dialog-action" hidden>インストール</button></dialog>
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>
