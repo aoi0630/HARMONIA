@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aoi0630.github.io/HARMONIA/sitemap.xml

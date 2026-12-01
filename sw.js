@@ -1,5 +1,5 @@
-const CACHE_NAME = 'harmonia-shell-v3';
-const APP_SHELL = ['/', '/index.html', '/style.css', '/app.js', '/manifest.webmanifest', '/icons/harmonia.svg', '/icons/harmonia-192.png', '/icons/harmonia-512.png', '/icons/apple-touch-icon.png'];
+const CACHE_NAME = 'waon-analyzer-shell-v20';
+const APP_SHELL = ['', 'index.html', 'analyzer.html', 'style.css?v=14', 'app.js?v=16', 'manifest.webmanifest', 'icons/harmonia.svg?v=2', 'icons/harmonia-192.png?v=2', 'icons/harmonia-512.png?v=2', 'icons/apple-touch-icon.png?v=2'].map(path => new URL(path, self.registration.scope).toString());
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
@@ -17,9 +17,9 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request).then(response => {
       const copy = response.clone();
-      caches.open(CACHE_NAME).then(cache => cache.put('/index.html', copy));
+      caches.open(CACHE_NAME).then(cache => cache.put(request.url, copy));
       return response;
-    }).catch(() => caches.match('/index.html')));
+    }).catch(() => caches.match(request.url).then(cached => cached || caches.match(new URL('index.html', self.registration.scope).toString()))));
     return;
   }
   event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {

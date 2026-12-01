@@ -1,79 +1,24 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f4f6f2">
-  <meta name="description" content="吹奏楽の和音を選ぶだけで、音の役割や合わせ方、楽器ごとの記譜音を確認できます。">
-  <meta property="og:title" content="HARMONIA — 吹奏楽の和音ガイド">
-  <meta property="og:description" content="音を選んで、和音の役割と合奏で合わせるポイントを確認。">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=analyzer.html">
+  <meta name="description" content="合奏中に聞いた音をドイツ音名で選び、和音候補や各音の役割、音程を合わせるヒントを確認できます。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://aoi0630.github.io/HARMONIA/analyzer.html">
   <meta property="og:type" content="website">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Harmonia">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/harmonia.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <title>HARMONIA — 吹奏楽の和音ガイド</title>
-  <link rel="stylesheet" href="style.css">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="和音アナライザー">
+  <meta property="og:title" content="和音アナライザー｜吹奏楽の和音・音合わせ">
+  <meta property="og:description" content="合奏中に聞いた音を選ぶと、和音候補と各音の役割を確認できます。">
+  <meta property="og:url" content="https://aoi0630.github.io/HARMONIA/analyzer.html">
+  <meta property="og:image" content="https://aoi0630.github.io/HARMONIA/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="和音アナライザー。合奏で聞いた音から和音と各音の役割を確認するツール。">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>和音アナライザー｜吹奏楽の和音・音合わせ</title>
+  <script>location.replace('analyzer.html');</script>
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Harmonia ホーム"><span class="brand-mark">H</span><span>HARMONIA<small>WIND BAND HARMONY GUIDE</small></span></a>
-    <div class="top-actions"><button id="installBtn" class="install-button">＋ ホーム画面に追加</button><button id="helpBtn" class="text-button">使い方</button></div>
-  </header>
-
-  <main>
-    <section class="intro">
-      <div class="eyebrow"><span>01</span> LISTEN TOGETHER</div>
-      <h1>音を選んで、<em>響きをそろえる。</em></h1>
-      <p>和音の名前だけで終わらない。自分の音の役割と、みんなで合わせるポイントがすぐ分かります。</p>
-      <div class="home-hint"><span class="home-hint-icon">＋</span><span>ホーム画面に追加して、合奏中もすぐに開けます</span><button id="installHintBtn">追加方法</button></div>
-    </section>
-
-    <div class="workspace">
-      <section class="panel input-panel">
-        <div class="section-heading"><div><span class="step">STEP 1</span><h2>鳴らしたい音を選ぶ</h2></div><button id="clearBtn" class="clear-button">リセット</button></div>
-        <p class="hint">譜面にある音名を選択してください。オクターブや重複音は区別せず、和音の構成音を分析します。</p>
-        <div class="note-grid" id="noteGrid" aria-label="音を選択"></div>
-        <div class="selected-row"><div class="selected-title">選択中 <span id="noteCount">0音</span></div><div id="selectedNotes" class="selected-notes"><span class="empty">まだ音が選ばれていません</span></div></div>
-        <div class="mobile-result" id="mobileResult" hidden><span class="step">選択した和音</span><strong id="mobileChord">—</strong><button id="jumpToResult">詳しい合わせ方を見る</button></div>
-        <div class="select-row">
-          <label>根音（和音の土台）<select id="rootSelect"><option value="auto">自動で推定</option></select></label>
-          <label>自分の楽器<select id="instrumentSelect"><option value="concert">実音（フルート・低音金管など）</option><option value="bb">B♭管（トランペット・クラリネット）</option><option value="bbTreble">B♭管（ユーフォニアム・ト音譜）</option><option value="f">F管（ホルン）</option><option value="eb">E♭管（サックス）</option></select></label>
-          <label>自分の担当音<select id="partSelect"><option value="">未選択</option></select></label>
-        </div>
-        <details class="advanced-controls">
-          <summary>調性・最低音を指定（任意）</summary>
-          <div class="advanced-grid">
-            <label>曲の調<select id="keySelect"><option value="">指定しない</option></select></label>
-            <label>いちばん低い音<select id="bassSelect"><option value="">指定しない</option></select></label>
-          </div>
-          <p>調を指定すると音階内での役割を表示します。最低音を指定すると転回形を判定します。</p>
-        </details>
-        <div class="examples"><span>例から試す</span><button data-example="c7">C7</button><button data-example="f">Fメジャー</button><button data-example="bbmaj7">B♭maj7</button><button data-example="gm7">Gm7</button></div>
-      </section>
-
-      <section class="panel result-panel" id="resultPanel" aria-live="polite">
-        <div class="result-top"><div><span class="step">YOUR HARMONY</span><h2 id="chordName">音を選ぶと、ここに和音が表示されます</h2></div><span class="quality-badge" id="qualityBadge">待機中</span></div>
-        <p id="chordSummary" class="chord-summary">まずは譜面の音を2つ以上選んでみましょう。</p>
-        <div class="key-analysis" id="keyAnalysis" hidden></div>
-        <div class="sound-map" id="soundMap"><div class="sound-empty">音を選ぶと、各パートの役割がここに並びます。</div></div>
-        <div class="insight-grid">
-          <article class="insight"><div class="insight-icon">◉</div><div><h3>音量バランス</h3><p id="balanceText">和音を選ぶと合わせ方を表示します。</p></div></article>
-          <article class="insight"><div class="insight-icon">↗</div><div><h3>合わせるコツ</h3><p id="tuningText">音の役割ごとの音程の目安を表示します。</p></div></article>
-        </div>
-        <div class="root-note"><span>担当音の読み方</span><strong id="myNote">担当音を選択してください</strong><small id="myNoteHint">譜面上の音名と、和音の中での役割を表示します。</small></div>
-        <p class="disclaimer">音名からの簡易分析です。音域・重複音・実際の音量は測定していません。音程の数値は三和音の調律例で、和音機能や楽器の音程傾向に合わせて最後は耳で調整してください。</p>
-      </section>
-    </div>
-
-    <section class="quick-guide"><div class="guide-title"><span class="step">A QUICK GUIDE</span><h2>和音を合わせる、3つの手がかり</h2></div><div class="guide-cards"><article><span>01</span><h3>まず根音とベースを聴く</h3><p>根音が和音の名前を決め、最低音が響きの重心をつくります。転回形では最低音が根音とは限りません。</p></article><article><span>02</span><h3>3度で和音の色をそろえる</h3><p>長3度・短3度が明るさや暗さを決めます。純正律の数値は出発点として使い、周りの響きに合わせます。</p></article><article><span>03</span><h3>7度は行き先を聴く</h3><p>7度や導音は解決先との関係で響き方が変わります。数値だけに頼らず、次の音へどう進むかを合わせます。</p></article></div></section>
-    <details class="theory-sources"><summary>分析と音程の参考資料</summary><p>和音名と転回形は構成音・根音・最低音から判定します。純正律のセント目安は、平均律との差を示す代表的な練習値です。実際の合奏では調性、機能、音域、楽器ごとの音程傾向で調整します。</p><ul><li><a href="https://open-musictheory.github.io/docs/fundamentals/triads/" target="_blank" rel="noreferrer">Open Music Theory: Triads and seventh chords</a></li><li><a href="https://bandworld.org/pdfs/GuideToPitch_DirectorsManual.pdf" target="_blank" rel="noreferrer">Bandworld: A Guide to Pitch and Intonation</a></li><li><a href="https://www.andrew.cmu.edu/user/johnito/music_theory/transp/Transposition.pdf" target="_blank" rel="noreferrer">Carnegie Mellon: Lecture Notes on Transposition</a></li></ul></details>
-  </main>
-  <footer><span class="brand-mark small">H</span><span>HARMONIA</span><span class="footer-note">音名は端末内で分析し、入力音は保存・送信しません。</span></footer>
-  <dialog id="helpDialog"><button class="dialog-close" id="closeHelp" aria-label="閉じる">×</button><span class="step">HOW TO USE</span><h2>音を選んで、合奏のヒントに</h2><ol><li>譜面にある音名を選択します。音域や同じ音の重なりは区別しません。</li><li>根音候補が曖昧なときは調を指定するか、根音を手動で選びます。</li><li>「調性・最低音」から最低音を選ぶと、転回形を表示します。</li><li>自分の楽器と担当音を選ぶと、役割と移調譜の音名が確認できます。</li></ol><p>音程や音量は固定の正解ではありません。合奏の場で聴こえる響きに合わせて調整してください。</p></dialog>
-  <dialog id="installDialog"><button class="dialog-close" id="closeInstall" aria-label="閉じる">×</button><span class="step">TAKE HARMONIA WITH YOU</span><h2>ホーム画面に追加</h2><div id="installInstructions" class="install-instructions"></div><p class="install-footnote">追加後はアイコンからすぐ開けます。初回アクセス後は、ネット接続が不安定な場所でも基本画面を表示できます。</p><button id="installAction" class="dialog-action" hidden>インストール</button></dialog>
-  <script src="app.js"></script>
-</body>
+<body><p><a href="analyzer.html">和音アナライザーを開く</a></p></body>
 </html>
