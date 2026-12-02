@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google-site-verification" content="CfySxucstCBOKrO2sqmZnIJ4XdoG9Xi1YOIkGxEpSVo">
   <meta name="theme-color" content="#f4f6f2">
-  <meta name="description" content="吹奏楽の合奏中に聞いた音をドイツ音名で選び、和音名や各音の役割、音合わせのヒントを確認できる無料Webアプリです。">
+  <meta name="description" content="吹奏楽や合奏の音合わせに。ドイツ音名で鳴っている音を選ぶと、和音名・構成音の役割・音程や響きの目安を確認できます。スマホで使える無料ツールです。">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://aoi0630.github.io/HARMONIA/analyzer.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="和音アナライザー">
-  <meta property="og:title" content="和音アナライザー｜吹奏楽の和音・音合わせ">
-  <meta property="og:description" content="吹奏楽の合奏で聞いた音から、和音名や各音の役割、音合わせのヒントを確認できます。">
+  <meta property="og:title" content="和音アナライザー｜吹奏楽の和音分析・音程合わせ">
+  <meta property="og:description" content="吹奏楽や合奏の音合わせに。聞こえた音をドイツ音名で選び、和音名と各音の役割、響きの目安を確認できます。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aoi0630.github.io/HARMONIA/analyzer.html">
   <meta property="og:image" content="https://aoi0630.github.io/HARMONIA/og-image.png">
@@ -25,7 +25,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/harmonia.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
-  <title>和音アナライザー｜吹奏楽の和音・音合わせ</title>
+  <title>和音アナライザー｜吹奏楽の和音分析・音程合わせ</title>
   <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
@@ -36,8 +36,8 @@
 
   <main>
     <section class="intro">
-      <h1>和音を調べる</h1>
-      <p>吹奏楽の合奏中に聞いた音から、和音名や各音の役割、音合わせのヒントを確認できます。</p>
+      <h1>吹奏楽の和音を調べる</h1>
+      <p>吹奏楽部なら一度は耳にする「和音」。でも、和音名や音ごとの役割は、わかりづらく覚えにくいものです。鳴っている音をドイツ音名で選ぶだけで、和音の候補とそれぞれの役割をすぐに確認できます。吹奏楽やアンサンブルの音合わせにも使える無料ツールです。</p>
     </section>
 
     <div class="workspace">
@@ -72,7 +72,10 @@
     </div>
 
     <section class="reference-section">
-      <details class="analyzer-notes"><summary>この結果の見方（必要なときだけ）</summary><div class="analyzer-note-grid">
+      <details class="analyzer-notes"><summary>和音の音合わせと、この結果の見方</summary><div class="analyzer-note-grid">
+        <article><h3>合奏で和音を合わせるとき</h3><p>まず和音の根音と完全5度を一緒に聴き、響きの土台が安定しているか確かめます。次に3度を重ねると、長調・短調の色が見えやすくなります。7度やsus音などがある和音では、その音が次へどう進むかも合わせて聴きます。</p></article>
+        <article><h3>最低音と根音は別のことがあります</h3><p>和音のいちばん低い音が、必ず根音とは限りません。転回形では3度や5度が低音になるため、譜面の調や前後の和音も手がかりにします。このツールでは最低音を指定して、転回形の候補も確かめられます。</p></article>
+        <article><h3>ピッチは和音の役割と曲の流れで考える</h3><p>長3度を純正寄りに少し低くすると響きが落ち着く場合がありますが、旋律の動きや和声の進行によって適した音程は変わります。表示は一律の補正値ではなく、合奏で聴き比べるための目安です。</p></article>
         <article><h3>結果は候補です</h3><p>同じ音でも、曲の調や前後の和音で呼び方が変わります。迷ったら曲の調や前後の和音と照らし合わせてください。</p></article>
         <article><h3>ドイツ音名のBとH</h3><p>BはB♭、HはB♮です。楽器の調を表す「B♭管」と音名の「B」は意味が異なります。</p></article>
         <article><h3>チューナーの¢表示</h3><p>チューナーに出る「＋／−○¢」は、基準の音より高いか低いかを示します。100¢で半音ひとつ分、たとえば＋10¢なら半音の10分の1だけ高い状態です。このアプリは音のずれを測らず、伝えられた音名から和音を調べます。</p></article>
@@ -81,7 +84,7 @@
       </div></details>
     </section>
     <section class="install-callout"><div><h2>ホーム画面に追加</h2><p>合奏中もすぐに開けます。</p></div><button id="installBtn" class="install-button">追加方法を見る</button></section>
-    <details class="about-tool"><summary>このツールについて</summary><div class="about-tool-copy"><p>吹奏楽を10年以上続けている現役吹奏楽部大学生が、合奏で「それぞれの音が和音の中でどう響くか」を確かめるために作りました。</p><p>各奏者が聞き取った音をドイツ音名で選ぶと、和音候補、音ごとの役割、音程を合わせる目安、音色やバランスのポイントを確認できます。チューナーのように音高を測るのではなく、入力した音名から和音を調べるWebアプリです。吹奏楽やアンサンブルの音合わせ、合唱など、音楽を頑張る人の練習に役立ててもらうことを目指しています。</p><p>音を録音・送信する機能はなく、入力は端末内で分析します。和音や音程の案内は練習の手がかりです。実際の演奏では、曲の調や旋律の流れを優先してください。</p></div></details>
+    <details class="about-tool"><summary>このツールについて</summary><div class="about-tool-copy"><p>吹奏楽を10年以上続けている現役吹奏楽部大学生が、合奏で「それぞれの音が和音の中でどう響くか」を確かめるために作りました。</p><p>各奏者が聞き取った音をドイツ音名で選ぶと、和音候補、音ごとの役割、音程を合わせる目安、音色やバランスのポイントを確認できます。チューナーのように音高を測るのではなく、入力した音名から和音を調べるWebアプリです。吹奏楽やアンサンブルの音合わせ、合唱など、音楽を頑張る人の練習に役立ててもらうことを目指しています。</p><p>ピッチの目安は、純正寄りの響きや和音内の役割をもとにした聴き比べのヒントです。楽器や音域、音量、旋律、和声進行で聞こえ方は変わるため、特定の音をいつも高く・低くする指示ではありません。実際の演奏では、曲の調や旋律の流れを優先してください。</p><p>音を録音・送信する機能はなく、入力は端末内で分析します。</p></div></details>
   </main>
   <footer><span>和音アナライザー</span><span class="footer-note">選択した音は端末内で分析します。</span><button id="shareBtn" class="footer-share" type="button">このツールを共有</button></footer>
   <dialog id="helpDialog"><button class="dialog-close" id="closeHelp" aria-label="閉じる">×</button><span class="step">使い方</span><h2>和音アナライザーの使い方</h2><ol><li>各奏者から、合奏で鳴っている音をドイツ音名で聞きます。</li><li>伝えられた音を選びます。同じ音名が複数人いても1回で大丈夫です。</li><li>和音候補が出たらカードを開き、各音の役割と、和音別のピッチ・音色の目安を確認します。</li><li>結果は候補です。曲の調や前後の和音とも照らし合わせてください。</li></ol><p>BはB♭、HはB♮です。オクターブは区別しません。</p></dialog>
