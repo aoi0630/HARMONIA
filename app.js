@@ -61,7 +61,6 @@ let currentChordAudio = null;
 
 function resetChordAudio(message = '') {
   if (activeChordAudio) {
-    clearTimeout(activeChordAudio.timer);
     const now = audioContext?.currentTime || 0;
     try {
       activeChordAudio.master.gain.cancelScheduledValues(now);
@@ -132,22 +131,18 @@ async function playSelectedChord() {
         oscillator.frequency.setValueAtTime(tone.frequency * (index + 1), now);
         envelope.gain.setValueAtTime(0.0001, now);
         envelope.gain.exponentialRampToValueAtTime(peak, now + 0.035);
-        envelope.gain.exponentialRampToValueAtTime(peak * 0.58, now + 0.24);
-        envelope.gain.setValueAtTime(peak * 0.58, now + 1.18);
-        envelope.gain.exponentialRampToValueAtTime(0.0001, now + 1.55);
+        envelope.gain.setValueAtTime(peak, now + 0.04);
         oscillator.connect(envelope);
         envelope.connect(master);
         oscillator.start(now);
-        oscillator.stop(now + 1.6);
         oscillators.push(oscillator);
       });
     });
 
     const button = $('playChordBtn');
     button.textContent = '■ 停止する';
-    status.textContent = '和音を再生しています';
-    const timer = setTimeout(() => resetChordAudio('再生が終わりました'), 1650);
-    activeChordAudio = {master, oscillators, timer};
+    status.textContent = '和音を再生中です。止めるときはボタンを押してください';
+    activeChordAudio = {master, oscillators};
   } catch (error) {
     resetChordAudio('音声を再生できませんでした。もう一度お試しください');
   }
