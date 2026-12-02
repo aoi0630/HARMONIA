@@ -90,6 +90,11 @@ async function playSelectedChord() {
   }
 
   try {
+    // Safari on iOS may treat Web Audio as ambient audio and mute it with
+    // the ring/silent switch. AudioSession is not available in every browser.
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    } catch (error) {}
     audioContext ||= new AudioContextClass();
     await audioContext.resume();
     const {pcs, root, bass, chord} = currentChordAudio;
@@ -115,11 +120,11 @@ async function playSelectedChord() {
     }).sort((a,b)=>a.frequency-b.frequency);
     const now = audioContext.currentTime;
     const master = audioContext.createGain();
-    master.gain.setValueAtTime(0.85, now);
+    master.gain.setValueAtTime(1, now);
     master.connect(audioContext.destination);
     const oscillators = [];
     const partials = [1, 0.16, 0.045];
-    const noteLevel = 0.12 / Math.sqrt(pitches.length);
+    const noteLevel = 0.22 / Math.sqrt(pitches.length);
 
     pitches.forEach(tone => {
       const roleLevel = !chord ? 1 : tone.interval === 0 ? 1 : tone.interval === 7 ? 0.84 : [3,4].includes(tone.interval) ? 0.74 : 0.62;
@@ -141,7 +146,11 @@ async function playSelectedChord() {
 
     const button = $('playChordBtn');
     button.textContent = '■ 停止する';
-    status.textContent = '和音を再生中です。止めるときはボタンを押してください';
+    const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const silentModeHint = appleMobile && !navigator.audioSession
+      ? ' このブラウザーはマナーモード中に再生できない場合があります。'
+      : '';
+    status.textContent = '和音を再生中です。止めるときはボタンを押してください。' + silentModeHint;
     activeChordAudio = {master, oscillators};
   } catch (error) {
     resetChordAudio('音声を再生できませんでした。もう一度お試しください');
