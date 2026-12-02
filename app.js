@@ -55,6 +55,103 @@ const germanName = pc => NOTES[mod(pc)].de;
 const chordName = pc => NOTES[mod(pc)].en;
 const orderedNotes = () => [...selected].sort((a,b)=>a-b);
 const setKey = values => [...values].sort((a,b)=>a-b).join(',');
+let audioContext = null;
+let activeChordAudio = null;
+let currentChordAudio = null;
+
+function resetChordAudio(message = '') {
+  if (activeChordAudio) {
+    clearTimeout(activeChordAudio.timer);
+    const now = audioContext?.currentTime || 0;
+    try {
+      activeChordAudio.master.gain.cancelScheduledValues(now);
+      activeChordAudio.master.gain.setTargetAtTime(0.0001, now, 0.025);
+      activeChordAudio.oscillators.forEach(oscillator => oscillator.stop(now + 0.12));
+    } catch (error) {}
+    activeChordAudio = null;
+  }
+  const button = $('playChordBtn');
+  if (button) button.textContent = button.dataset.defaultLabel || '▶ 和音を聴く';
+  const status = $('audioStatus');
+  if (status) status.textContent = message;
+}
+
+async function playSelectedChord() {
+  if (activeChordAudio) {
+    resetChordAudio('再生を停止しました');
+    return;
+  }
+  if (!currentChordAudio || currentChordAudio.pcs.length < 2) return;
+
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  const status = $('audioStatus');
+  if (!AudioContextClass) {
+    status.textContent = 'このブラウザーでは音声を再生できません';
+    return;
+  }
+
+  try {
+    audioContext ||= new AudioContextClass();
+    await audioContext.resume();
+    const {pcs, root, bass, chord} = currentChordAudio;
+    const pureTriad = chord?.iv.length === 3 && (chord.symbol === '' || chord.symbol === 'm');
+    const intervalRatio = interval => {
+      if (pureTriad && interval === 7) return 3 / 2;
+      if (pureTriad && interval === 4 && chord.symbol === '') return 5 / 4;
+      if (pureTriad && interval === 3 && chord.symbol === 'm') return 6 / 5;
+      return Math.pow(2, interval / 12);
+    };
+    const tones = pcs.map(pc => {
+      const interval = mod(pc - root);
+      return {pc, interval, ratio:intervalRatio(interval)};
+    });
+    const rootFrequency = midi => 440 * Math.pow(2, (midi - 69) / 12);
+    const bassTone = bass === null ? null : tones.find(tone => tone.pc === bass);
+    const referenceFrequency = bassTone ? rootFrequency(48 + bass) : rootFrequency(48 + root);
+    const referenceRatio = bassTone ? bassTone.ratio : 1;
+    const pitches = tones.map(tone => {
+      let relativeRatio = tone.ratio / referenceRatio;
+      if (bassTone) while (relativeRatio < 1) relativeRatio *= 2;
+      return {...tone, frequency:referenceFrequency * relativeRatio};
+    }).sort((a,b)=>a.frequency-b.frequency);
+    const now = audioContext.currentTime;
+    const master = audioContext.createGain();
+    master.gain.setValueAtTime(0.85, now);
+    master.connect(audioContext.destination);
+    const oscillators = [];
+    const partials = [1, 0.16, 0.045];
+    const noteLevel = 0.12 / Math.sqrt(pitches.length);
+
+    pitches.forEach(tone => {
+      const roleLevel = !chord ? 1 : tone.interval === 0 ? 1 : tone.interval === 7 ? 0.84 : [3,4].includes(tone.interval) ? 0.74 : 0.62;
+      partials.forEach((partial, index) => {
+        const oscillator = audioContext.createOscillator();
+        const envelope = audioContext.createGain();
+        const peak = noteLevel * roleLevel * partial;
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(tone.frequency * (index + 1), now);
+        envelope.gain.setValueAtTime(0.0001, now);
+        envelope.gain.exponentialRampToValueAtTime(peak, now + 0.035);
+        envelope.gain.exponentialRampToValueAtTime(peak * 0.58, now + 0.24);
+        envelope.gain.setValueAtTime(peak * 0.58, now + 1.18);
+        envelope.gain.exponentialRampToValueAtTime(0.0001, now + 1.55);
+        oscillator.connect(envelope);
+        envelope.connect(master);
+        oscillator.start(now);
+        oscillator.stop(now + 1.6);
+        oscillators.push(oscillator);
+      });
+    });
+
+    const button = $('playChordBtn');
+    button.textContent = '■ 停止する';
+    status.textContent = '和音を再生しています';
+    const timer = setTimeout(() => resetChordAudio('再生が終わりました'), 1650);
+    activeChordAudio = {master, oscillators, timer};
+  } catch (error) {
+    resetChordAudio('音声を再生できませんでした。もう一度お試しください');
+  }
+}
 
 function createNoteButtons() {
   NOTES.forEach(note => {
@@ -262,6 +359,7 @@ function updateSelects(pcs) {
 }
 
 function render() {
+  resetChordAudio();
   const inputPcs = orderedNotes();
   const pcs = inputPcs;
   noteGrid.querySelectorAll('.note-chip').forEach(button => {
@@ -281,8 +379,13 @@ function render() {
   const candidates = getCandidates(pcs);
   const resolved = resolveRoot(pcs,candidates,manual,key);
   const {root,chord,ambiguous} = resolved;
-  $('rootPicker').hidden = Boolean(chord && !ambiguous);
   const bass = $('bassSelect').value === '' ? null : Number($('bassSelect').value);
+  currentChordAudio = {pcs:[...pcs],root,bass,chord:ambiguous ? null : chord};
+  const listenButton = $('playChordBtn');
+  $('chordListenRow').hidden = false;
+  listenButton.dataset.defaultLabel = chord && !ambiguous ? '▶ 和音を聴く' : '▶ 選んだ音を聴く';
+  listenButton.textContent = listenButton.dataset.defaultLabel;
+  $('rootPicker').hidden = Boolean(chord && !ambiguous);
   const intervals = pcs.map(pc => mod(pc-root));
   let title = chord ? chordTitle(root,chord,bass) : pcs.length < 3 ? `${germanName(root)}を基準にした2音` : '和音候補を確認';
   let reading = chord ? chordPronunciation(root,chord,bass) : '';
@@ -337,6 +440,9 @@ function render() {
 }
 
 function emptyResult() {
+  currentChordAudio = null;
+  $('chordListenRow').hidden = true;
+  $('audioStatus').textContent = '';
   $('rootPicker').hidden = true;
   $('mobileResult').hidden = true;
   $('chordName').textContent = '音を選ぶと、ここに和音が表示されます';
@@ -356,6 +462,7 @@ function emptyResult() {
 createNoteButtons();
 createKeyOptions();
 render();
+$('playChordBtn').addEventListener('click',playSelectedChord);
 $('clearBtn').addEventListener('click',() => { selected.clear(); $('rootSelect').value='auto'; $('keySelect').value=''; $('bassSelect').value=''; render(); });
 ['rootSelect','bassSelect','keySelect'].forEach(id => $(id).addEventListener('change',render));
 
