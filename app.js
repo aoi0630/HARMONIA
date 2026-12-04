@@ -230,6 +230,7 @@ function toneAdvice(chord, interval) {
 function practiceAdvice(chord, ambiguous, inferred=false) {
   if (inferred) return {title:'譜面と照らし合わせる', text:'近い候補です。足りない音や加わった音を確認します。'};
   if (ambiguous) return {title:'根音を確かめる', text:'曲の調や前後の和音から候補を選びます。'};
+  if (!chord && selected.size === 2) return {title:'両方の音が聞こえるバランスから', text:'2音を聞き分けられる音量で始めます。旋律を担う音があれば、少し前に出してみます。'};
   if (!chord) return {title:'譜面も確認する', text:'調や最低音、前後の和音から根音を探します。'};
   if (chord.symbol === '5') return {title:'根音と5度を聴く', text:'2音で土台をそろえます。長調・短調の色は決まりません。'};
   if (chord.family === 'suspended') return {title:'2度・4度の動きを聴く', text:'根音と5度を土台に、解決先への動きを確かめます。'};
@@ -386,6 +387,16 @@ function intervalName(interval,chord=null) {
   return ['完全1度','短2度','長2度','短3度','長3度','完全4度','増4度／減5度','完全5度','短6度','長6度','短7度','長7度'][mod(interval)];
 }
 
+function dyadRelationship(pcs) {
+  const distance = mod(pcs[1] - pcs[0]);
+  const semitones = Math.min(distance, 12 - distance);
+  const names = {
+    1:'短2度／長7度', 2:'長2度／短7度', 3:'短3度／長6度',
+    4:'長3度／短6度', 5:'完全4度／完全5度', 6:'増4度／減5度'
+  };
+  return `${names[semitones] || '同音'}の関係（半音${semitones}つ分）`;
+}
+
 function inversionFor(chord,root,bass) {
   if (bass === null || !chord) return null;
   const bassInterval = mod(bass-root);
@@ -440,7 +451,7 @@ function render() {
   listenButton.textContent = listenButton.dataset.defaultLabel;
   $('rootPicker').hidden = Boolean(chord && !ambiguous && !inferred);
   const intervals = pcs.map(pc => mod(pc-root));
-  let title = chord ? chordTitle(root,chord,bass) : pcs.length < 3 ? `${germanName(root)}を基準にした2音` : '和音候補なし';
+  let title = chord ? chordTitle(root,chord,bass) : pcs.length === 2 ? '2音の関係' : '和音候補なし';
   let reading = chord ? chordPronunciation(root,chord,bass) : '';
   if (ambiguous) {
     title = candidates.map(item => `${chordTitle(item.root,item.chord)}${item.inferred?'に近い構成':''}`).join(' または ') + '（候補）';
@@ -462,11 +473,11 @@ function render() {
   $('qualityBadge').classList.toggle('none',!chord && !ambiguous && !inferred && pcs.length >= 3);
   $('resultPanel').classList.toggle('ambiguous',ambiguous);
   $('resultPanel').classList.toggle('inferred',inferred);
-  $('rolesHeading').textContent = inferred ? '候補との音の照合' : chord ? '音ごとの役割' : '選んだ音の音程';
+  $('rolesHeading').textContent = inferred ? '候補との音の照合' : chord ? '音ごとの役割' : pcs.length === 2 ? '2音の関係' : '選んだ音の音程';
 
   const inversion = inversionFor(chord,root,bass);
   let summary = chord ? '' : pcs.length < 3
-    ? '2音だけでは和音を絞れません。表示中の音程を手がかりに、譜面の音をもう1つ確認してください。'
+    ? 'この2音だけでは和音名や各音の役割は決まりません。音名上の隔たりを表示しています。'
     : `選んだ音の間隔を、基準音 ${germanName(root)} から表示しています。`;
   if (ambiguous) summary = `和音候補が${candidates.length}通りあります。曲の調・最低音・前後の和音で絞り込めます。`;
   if (inferred && chord) {
@@ -490,9 +501,16 @@ function render() {
   const adviceChord = ambiguous || inferred || !chord ? null : chord;
   $('soundMap').innerHTML = pcs.map((pc,index) => {
     const interval = intervals[index];
-    const [role,description] = roleFor(interval,chord);
-    const intervalLabel = chord ? '和音の中の音程' : `基準音 ${germanName(root)} との音程`;
-    return `<details class="voice-card" data-pc="${pc}" ${openDetails.has(pc)?'open':''}><summary><span class="voice-note">${germanName(pc)}</span><span class="voice-summary-copy"><span class="voice-role">${role}</span><span class="voice-short">${description}</span></span><span class="voice-toggle">詳しく見る</span><span class="voice-toggle-close">閉じる</span></summary><div class="voice-expanded"><div class="voice-expanded-row"><span>${intervalLabel}</span><strong>${intervalName(interval,chord)}（${interval}半音）</strong></div><div class="voice-tip"><b>ピッチを合わせる目安</b><p>${pitchAdvice(adviceChord,interval)}</p></div><div class="voice-tip"><b>音色・バランス</b><p>${toneAdvice(adviceChord,interval)}</p></div><div class="voice-tip"><b>練習で聴くポイント</b><p>${roleAdvice(interval,chord)}</p></div></div></details>`;
+    const dyad = pcs.length === 2;
+    const [role,description] = dyad
+      ? index === 0 ? ['基準にした音','比較の基準にしています'] : ['もう一方の音','実際の高さは音域によって変わります']
+      : roleFor(interval,chord);
+    const intervalLabel = dyad ? '2音の音名上の隔たり' : chord ? '和音の中の音程' : `基準音 ${germanName(root)} との音程`;
+    const intervalDetail = dyad ? dyadRelationship(pcs) : `${intervalName(interval,chord)}（${interval}半音）`;
+    const pitchTip = dyad ? 'オクターブが分からないため、高め・低めの目安は出していません。実際の音域と譜面を確認します。' : pitchAdvice(adviceChord,interval);
+    const toneTip = dyad ? 'まず両方の音が聞き分けられる音量で合わせます。固定の音量比はありません。' : toneAdvice(adviceChord,interval);
+    const roleTip = dyad ? '旋律を担う音が決まっている場合は少し前に出し、もう一方の音も聞こえる状態を保ちます。' : roleAdvice(interval,chord);
+    return `<details class="voice-card" data-pc="${pc}" ${openDetails.has(pc)?'open':''}><summary><span class="voice-note">${germanName(pc)}</span><span class="voice-summary-copy"><span class="voice-role">${role}</span><span class="voice-short">${description}</span></span><span class="voice-toggle">詳しく見る</span><span class="voice-toggle-close">閉じる</span></summary><div class="voice-expanded"><div class="voice-expanded-row"><span>${intervalLabel}</span><strong>${intervalDetail}</strong></div><div class="voice-tip"><b>ピッチを合わせる目安</b><p>${pitchTip}</p></div><div class="voice-tip"><b>${dyad ? '2音のバランス' : '音色・バランス'}</b><p>${toneTip}</p></div><div class="voice-tip"><b>練習で聴くポイント</b><p>${roleTip}</p></div></div></details>`;
   }).join('');
 
   if (ambiguous) {
@@ -507,9 +525,9 @@ function render() {
     $('analysisHeading').textContent = '調・最低音からの補足';
     $('analysisText').textContent = degreeText || bassText;
   } else {
-    $('analysisHeading').textContent = pcs.length < 3 ? 'まだ和音名が決まらない理由' : '候補が見つからない理由';
+    $('analysisHeading').textContent = pcs.length < 3 ? '2音のバランス' : '候補が見つからない理由';
     $('analysisText').textContent = pcs.length < 3
-      ? '2音だけでは根音や長調・短調が一つに決まらない場合があります。譜面でもう1音、特に3度にあたる音がないか確認してください。'
+      ? `音名上の隔たりは${dyadRelationship(pcs)}です。まず両方が聞き分けられる音量で合わせ、旋律を担う音がある場合は少し前に出します。音域や役割が分からないため、固定の音量比・ピッチ目安は出していません。`
       : '登録候補に一致する和音がありません。選んだ音の間隔を表示しています。和音に含まれない音が混ざる場合もあるため、譜面・調・前後の和音を確認します。';
   }
   $('analysisExplanation').hidden = Boolean(!ambiguous && !inferred && chord && !$('analysisText').textContent);
