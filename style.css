@@ -211,20 +211,9 @@ footer{height:62px;font-size:11px}
 .analyzer-page .candidate-option strong{color:#174d36;font-size:15px;line-height:1.3}
 .analyzer-page .candidate-option small{grid-column:2;color:#53665a;font-size:11px;line-height:1.35}
 .analyzer-page .candidate-option.selected{border-color:#477a55;background:#e8f2e9;box-shadow:inset 0 0 0 1px #477a55}
-.analyzer-page .candidate-option.context-match:not(.selected){border-color:#8aa993;background:#f1f7f2}
-.analyzer-page .candidate-option.context-match small{color:#205b37;font-weight:700}
 .analyzer-page .candidate-more-toggle{flex:1 0 100%;min-height:38px;border:0;background:transparent;color:#24583a;font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
 .analyzer-page .candidate-more-toggle:hover{text-decoration:underline}
 .analyzer-page .candidate-more-toggle:focus-visible{outline:3px solid #91b79a;outline-offset:2px;border-radius:5px}
-.analyzer-page .next-chord-controls{margin:-5px 0 16px}
-.analyzer-page .next-chord-controls[hidden]{display:none}
-.analyzer-page .next-chord-controls>details{padding:10px 12px;border:1px solid #dce5dd;border-radius:10px;background:#fbfcfb}
-.analyzer-page .next-chord-controls summary{color:#34483b;font-size:13px;font-weight:700;cursor:pointer}
-.analyzer-page .next-note-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
-.analyzer-page .next-note-grid .note-chip{height:43px;border-radius:8px;font-size:16px}
-.analyzer-page .next-note-grid .note-chip small{font-size:9px}
-.analyzer-page .next-chord-selection{display:flex;min-height:30px;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;color:#24583a;font-size:12px;font-weight:700}
-.analyzer-page #clearNextChord{border:0;background:transparent;color:#53665a;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .analyzer-page .chord-summary{margin:13px 0 17px;padding:11px 13px;border-left:3px solid #80a88a;border-radius:0 9px 9px 0;background:#f5f8f5;color:#34483b;font-size:15px;line-height:1.55;font-weight:600}
 .analyzer-page .chord-listen-row{gap:9px 12px;margin:0 0 18px}
 .analyzer-page .play-chord-button{min-height:46px;padding:10px 17px;border-radius:11px;background:#174d36;border-color:#174d36;font-size:14px}
@@ -318,13 +307,10 @@ footer{height:62px;font-size:11px}
   .analyzer-page .chord-reading{font-size:14px}
   .analyzer-page .chord-summary{font-size:14px;padding:10px 11px}
   .analyzer-page .candidate-picker{margin-bottom:13px;padding:10px}
-  .analyzer-page .candidate-option{flex-basis:125px;min-height:50px;padding:8px 10px}
+  .analyzer-page .candidate-option{flex-basis:100%;min-height:50px;padding:8px 10px}
   .analyzer-page .candidate-option strong{font-size:14px}
   .analyzer-page .candidate-option small{font-size:10px}
   .analyzer-page .candidate-more-toggle{min-height:36px;padding:4px 2px}
-  .analyzer-page .next-chord-controls>details{padding:9px 10px}
-  .analyzer-page .next-note-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-  .analyzer-page .next-note-grid .note-chip{height:40px;font-size:15px}
   .analyzer-page .roles-heading h3{font-size:16px}
   .analyzer-page .sound-map{grid-template-columns:1fr;gap:8px}
   .analyzer-page .voice-card[open]{grid-column:span 1}
