@@ -199,14 +199,17 @@ footer{height:62px;font-size:11px}
 .analyzer-page .analysis-explanation[hidden]{display:none}
 .analyzer-page .analysis-explanation-heading{display:block;margin:0 0 5px;color:#24583a;font-size:13px;font-weight:750}
 .analyzer-page .analysis-explanation .analysis-note{margin:0;color:#3f5145;font-size:14px;line-height:1.65}
-.analyzer-page .candidate-guidance{margin:0 0 18px;padding:13px 16px;border:1px solid #dce5dd;border-radius:11px;background:#f8faf8}
-.analyzer-page .candidate-guidance[hidden]{display:none}
-.analyzer-page .candidate-guidance>h3{margin:0 0 5px;color:#283f30;font-size:14px;font-weight:750}
-.analyzer-page .candidate-guidance-row{padding:10px 0;border-top:1px solid #e1e8e2}
-.analyzer-page .candidate-guidance-row h4{margin:0 0 5px;color:#174d36;font-size:15px;line-height:1.4}
-.analyzer-page .candidate-guidance-row p{margin:4px 0 0;color:#4b5d50;font-size:13px;line-height:1.55}
-.analyzer-page .candidate-guidance-row .candidate-roles{color:#31483a;font-weight:650}
-.analyzer-page .candidate-guidance-row .candidate-point{color:#245b39;font-weight:650}
+.analyzer-page .quality-badge.candidate-selected{background:#fff1d8;color:#694b13}
+.analyzer-page .candidate-picker{margin:0 0 17px;padding:12px 14px;border:1px solid #dce5dd;border-radius:11px;background:#f8faf8}
+.analyzer-page .candidate-picker[hidden]{display:none}
+.analyzer-page .candidate-picker-label{display:block;margin-bottom:8px;color:#34483b;font-size:13px;font-weight:750}
+.analyzer-page .candidate-options{display:flex;flex-wrap:wrap;gap:8px}
+.analyzer-page .candidate-option{display:flex;flex:1 1 135px;min-height:50px;align-items:center;justify-content:flex-start;gap:9px;padding:8px 12px;border:1px solid #cfdcd1;border-radius:9px;background:#fff;color:#34483b;text-align:left;cursor:pointer}
+.analyzer-page .candidate-option:hover{border-color:#789c80;background:#f1f7f2}
+.analyzer-page .candidate-option:focus-visible{outline:3px solid #91b79a;outline-offset:2px}
+.analyzer-page .candidate-option span{flex:none;color:#66776a;font-size:11px;font-weight:650}
+.analyzer-page .candidate-option strong{color:#174d36;font-size:15px;line-height:1.3}
+.analyzer-page .candidate-option.selected{border-color:#477a55;background:#e8f2e9;box-shadow:inset 0 0 0 1px #477a55}
 .analyzer-page .chord-summary{margin:13px 0 17px;padding:11px 13px;border-left:3px solid #80a88a;border-radius:0 9px 9px 0;background:#f5f8f5;color:#34483b;font-size:15px;line-height:1.55;font-weight:600}
 .analyzer-page .chord-listen-row{gap:9px 12px;margin:0 0 18px}
 .analyzer-page .play-chord-button{min-height:46px;padding:10px 17px;border-radius:11px;background:#174d36;border-color:#174d36;font-size:14px}
