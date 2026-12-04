@@ -128,11 +128,18 @@ async function playSelectedChord() {
     }).sort((a,b)=>a.frequency-b.frequency);
     const now = audioContext.currentTime;
     const master = audioContext.createGain();
-    master.gain.setValueAtTime(1, now);
-    master.connect(audioContext.destination);
+    const compressor = audioContext.createDynamicsCompressor();
+    master.gain.setValueAtTime(1.35, now);
+    compressor.threshold.setValueAtTime(-8, now);
+    compressor.knee.setValueAtTime(8, now);
+    compressor.ratio.setValueAtTime(12, now);
+    compressor.attack.setValueAtTime(0.003, now);
+    compressor.release.setValueAtTime(0.14, now);
+    master.connect(compressor);
+    compressor.connect(audioContext.destination);
     const oscillators = [];
     const partials = [1, 0.16, 0.045];
-    const noteLevel = 0.22 / Math.sqrt(pitches.length);
+    const noteLevel = 0.3 / Math.sqrt(pitches.length);
 
     pitches.forEach(tone => {
       const roleLevel = !chord ? 1 : tone.interval === 0 ? 1 : tone.interval === 7 ? 0.84 : [3,4].includes(tone.interval) ? 0.74 : 0.62;
