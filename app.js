@@ -178,7 +178,7 @@ function roleAdvice(interval,chord=null) {
   if (chord?.symbol === 'dim7' && interval === 9) return '減7度を含む不安定な響きです。次の和音でどの音へ進むかを譜面で確かめ、各声部の解決をそろえます。';
   if ((chord?.symbol === 'aug' || chord?.symbol === '7♯5') && interval === 8) return '増5度の変化音です。和音の色だけでなく、次の和音へどの方向に進むかを確かめます。';
   if (['dim','dim7','m7♭5','7♭5'].includes(chord?.symbol) && interval === 6) return '減5度は和音に緊張感を加えます。ほかの構成音との響きと、次の和音への動きを聴きます。';
-  if (interval === 0) return '和音の土台になる音です。他の根音担当と出だしや音程をそろえ、和音全体が安定して聞こえるか確かめます。';
+  if (interval === 0) return '和音の土台になる音です。音程を安定させ、他の音と重なった時に響きが落ち着くか確かめます。';
   if (interval === 3 || interval === 4) return '長調・短調の印象を決める音です。根音を先に聴き、その音との響きが自然にまとまるよう合わせます。';
   if (interval === 7) return '和音の輪郭を支える音です。根音と一緒に鳴らして、響きの芯が揺れないか確かめます。';
   if (interval === 10 || interval === 11) return '次の和音へ進みたくなる響きを含む音です。解決先がある場合は、次の音への動きも合わせます。';
@@ -210,15 +210,13 @@ function toneAdvice(chord, interval) {
 }
 
 function practiceAdvice(chord, ambiguous) {
-  if (ambiguous) return '複数の根音候補があります。曲の調や前後の和音で根音を確かめてから、各音の役割とピッチの目安を読みます。';
-  if (!chord) return '音が足りない和音や、和音外の音が含まれている可能性があります。譜面の前後も見て根音候補を確かめ、音を伸ばして全体の響きを聴きます。';
-  if (chord.symbol === '5') return '根音と5度を一緒に伸ばして土台をそろえます。3度がないため、長調・短調の響きは決まりません。';
-  if (chord.family === 'suspended') return '根音と5度を先に聴き、2度または4度の響きを重ねます。譜面で解決先がある場合は、その音への動きも一緒にそろえます。';
-  if (chord.family === 'augmented' || ['7♭5','7♯5'].includes(chord.symbol)) return '根音と3度を基準に、変化した5度を重ねます。変化音の響きと、次の和音へ進む方向を譜面で確かめます。';
-  if (chord.family === 'diminished') return '根音、短3度、減5度を順に重ねます。減七和音や半減七和音では7度も加え、緊張がどこへ解決するかを確かめます。';
-  const rank = interval => interval === 0 ? 0 : interval === 7 ? 1 : [3,4].includes(interval) ? 2 : [10,11].includes(interval) ? 3 : 4;
-  const order = [...chord.iv].sort((a,b)=>rank(a)-rank(b)).map(interval => interval === 0 ? '根音' : interval === 7 ? '5度' : interval === 3 ? '短3度' : interval === 4 ? '長3度' : interval === 10 || interval === 11 ? '7度' : roleFor(interval,chord)[0]);
-  return `「${order.join(' → ')}」の順に重ねると、土台から確かめやすくなります。一度に分かりにくければ音を一つずつ加え、うなりの変化を聴きます。和音が変わる時は旋律の流れも優先します。`;
+  if (ambiguous) return {title:'根音を確かめる', text:'曲の調や前後の和音から候補を選びます。'};
+  if (!chord) return {title:'譜面も確認する', text:'調や最低音、前後の和音から根音を探します。'};
+  if (chord.symbol === '5') return {title:'根音と5度を聴く', text:'2音で土台をそろえます。長調・短調の色は決まりません。'};
+  if (chord.family === 'suspended') return {title:'2度・4度の動きを聴く', text:'根音と5度を土台に、解決先への動きを確かめます。'};
+  if (chord.family === 'augmented' || ['7♭5','7♯5'].includes(chord.symbol)) return {title:'変化した音を聴く', text:'根音と3度を土台に、5度の響きと進行先を確かめます。'};
+  if (chord.family === 'diminished') return {title:'緊張音の行き先を聴く', text:'根音から重ね、次の和音への解決を確かめます。'};
+  return {title:'根音から順に聴く', text:'根音と5度を土台に、3度で長調・短調の色を確認します。'};
 }
 
 function createKeyOptions() {
@@ -372,9 +370,10 @@ function render() {
     button.setAttribute('aria-pressed',String(active));
   });
   $('noteCount').textContent = `${inputPcs.length}音`;
+  $('resultPanel').classList.toggle('has-result',inputPcs.length >= 2);
   $('selectedNotes').innerHTML = inputPcs.length
-    ? inputPcs.map(pc => `<span class="selected-pill" title="合奏で鳴る音">${germanName(pc)}</span>`).join('')
-    : '<span class="empty">まだ音が選ばれていません</span>';
+    ? inputPcs.map(pc => `<span class="selected-pill" title="選んだ音">${germanName(pc)}</span>`).join('')
+    : '<span class="empty">選んだ音がここに並びます</span>';
   updateSelects(pcs);
   if (pcs.length < 2) { emptyResult(); return; }
 
@@ -406,15 +405,17 @@ function render() {
   $('mobileResult').hidden = false;
   $('qualityBadge').textContent = ambiguous ? '根音候補あり' : chord ? chord.name : pcs.length < 3 ? '音程を表示' : '和音候補なし';
   $('qualityBadge').classList.toggle('active',!!chord && !ambiguous);
+  $('resultPanel').classList.toggle('ambiguous',ambiguous);
 
   const inversion = inversionFor(chord,root,bass);
-  let summary = chord ? chord.text : pcs.length < 3
-    ? '2音の音程を表示しています。和音名を絞るには、他の奏者の音も選んでください。'
-    : '登録された和音と一致しません。調を指定するか、根音を手動で選ぶと構成音の役割を確認できます。';
-  if (ambiguous) summary = '同じ音の組み合わせに複数の和音名が当てはまります。カードは候補の先頭を仮の根音として表示しています。調を選ぶか、根音を手動で指定してください。';
-  else if (!chord && manual === 'auto' && pcs.length >= 3) summary += ' 根音が未確定のため、最初に選んだ音を仮の基準音としてカードを表示しています。';
-  if (inversion && bass !== null) summary += ` 最低音は${germanName(bass)}（${chordName(bass)}）で、${inversion}です。`;
+  let summary = chord ? '' : pcs.length < 3
+    ? '2音の音程を表示中です。もう1音加えると和音候補が見つかりやすくなります。'
+    : '登録された和音候補はありません。音や根音を確認してください。';
+  if (ambiguous) summary = `和音候補が${candidates.length}通りあります。調や最低音を指定して絞り込めます。`;
+  if (!chord && manual === 'auto' && pcs.length >= 3 && !ambiguous) summary = '根音を指定すると、各音の役割を確認できます。';
+  if (inversion && bass !== null) summary += `　低音 ${germanName(bass)}：${inversion}`;
   $('chordSummary').textContent = summary;
+  $('chordSummary').hidden = !summary;
 
   const keyInfo = keyDegree(root,key,chord);
   const keyBox = $('keyAnalysis');
@@ -428,39 +429,46 @@ function render() {
   $('soundMap').innerHTML = pcs.map((pc,index) => {
     const interval = intervals[index];
     const [role,description] = roleFor(interval,chord);
-    return `<details class="voice-card" data-pc="${pc}" ${openDetails.has(pc)?'open':''}><summary><span class="voice-note">${germanName(pc)}</span><span class="voice-summary-copy"><span class="voice-role">${role}</span><span class="voice-short">${description}</span></span><span class="voice-toggle">詳しく見る</span><span class="voice-toggle-close">閉じる</span></summary><div class="voice-expanded"><div class="voice-expanded-row"><span>和音の中の音程</span><strong>${intervalName(interval,chord)}（${interval}半音）</strong></div><div class="voice-tip"><b>ピッチを合わせる目安</b><p>${pitchAdvice(adviceChord,interval)}</p></div><div class="voice-tip"><b>音色・バランス</b><p>${toneAdvice(adviceChord,interval)}</p></div><div class="voice-tip"><b>合奏で聴くポイント</b><p>${roleAdvice(interval,chord)}</p></div></div></details>`;
+    return `<details class="voice-card" data-pc="${pc}" ${openDetails.has(pc)?'open':''}><summary><span class="voice-note">${germanName(pc)}</span><span class="voice-summary-copy"><span class="voice-role">${role}</span><span class="voice-short">${description}</span></span><span class="voice-toggle">詳しく見る</span><span class="voice-toggle-close">閉じる</span></summary><div class="voice-expanded"><div class="voice-expanded-row"><span>和音の中の音程</span><strong>${intervalName(interval,chord)}（${interval}半音）</strong></div><div class="voice-tip"><b>ピッチを合わせる目安</b><p>${pitchAdvice(adviceChord,interval)}</p></div><div class="voice-tip"><b>音色・バランス</b><p>${toneAdvice(adviceChord,interval)}</p></div><div class="voice-tip"><b>練習で聴くポイント</b><p>${roleAdvice(interval,chord)}</p></div></div></details>`;
   }).join('');
 
   if (ambiguous) {
-    $('analysisText').textContent = '構成音だけでは根音を一意に決められません。曲の調、最低音、直前・直後の和音を見て候補を選んでください。';
+    $('analysisText').textContent = '各音の役割は、候補の先頭を基準にした仮表示です。';
   } else if (chord) {
-    const degreeText = keyInfo && key ? ` ${key.label}では${keyInfo.label}（${keyInfo.function}）の候補です。` : '';
-    const bassText = bass !== null ? ` 最低音は${germanName(bass)}で、${inversion || '和音外の低音'}です。` : ' 最低音を指定すると転回形を確認できます。';
-    $('analysisText').textContent = chord.text + degreeText + bassText;
+    const degreeText = keyInfo && key ? `${key.label}の${keyInfo.label}です。` : '';
+    const bassText = bass !== null ? `低音 ${germanName(bass)}は${inversion || '和音外の音'}です。` : '';
+    $('analysisText').textContent = degreeText || bassText;
   } else {
-    $('analysisText').textContent = '登録した和音型と一致しません。選択音、根音候補、調、最低音を見直してください。構成音が省略された和音や非和声音を含む配置の可能性もあります。';
+    $('analysisText').textContent = '入力音が和音の一部か、譜面と照らし合わせてください。';
   }
-  $('practiceHint').textContent = practiceAdvice(chord,ambiguous);
+  $('analysisText').hidden = !ambiguous && chord && !$('analysisText').textContent;
+  const practice = practiceAdvice(chord,ambiguous);
+  $('practiceTitle').textContent = practice.title;
+  $('practiceHint').textContent = practice.text;
 }
 
 function emptyResult() {
   currentChordAudio = null;
+  $('resultPanel').classList.remove('ambiguous');
   $('chordListenRow').hidden = true;
   $('audioStatus').textContent = '';
   $('rootPicker').hidden = true;
   $('mobileResult').hidden = true;
-  $('chordName').textContent = '音を選ぶと、ここに和音が表示されます';
+  $('chordName').textContent = '和音の結果がここに出ます';
   $('chordReading').textContent = '';
   $('mobileChordReading').textContent = '';
   $('chordReading').hidden = true;
   $('mobileChordReading').hidden = true;
   $('qualityBadge').textContent = '待機中';
   $('qualityBadge').classList.remove('active');
-  $('chordSummary').textContent = '2つ以上の音名を選ぶと和音を調べられます。';
+  $('chordSummary').textContent = '2音以上選ぶと、和音候補と音ごとの役割を確認できます。';
+  $('chordSummary').hidden = false;
   $('keyAnalysis').hidden = true;
-  $('soundMap').innerHTML = '<div class="sound-empty">音を選ぶと、根音からの音程と各音の和音内での役割が表示されます。</div>';
-  $('analysisText').textContent = '音を追加すると、和音候補と各音の役割を表示します。';
-  $('practiceHint').textContent = 'まず和音候補を確認します。和音が出たら、根音や5度の響きから聴き、3度や付加音の役割を順に確かめてください。';
+  $('soundMap').innerHTML = '<div class="sound-empty">選んだ音の役割をここに表示します。</div>';
+  $('analysisText').textContent = '音名を選ぶと分析が始まります。';
+  $('analysisText').hidden = false;
+  $('practiceTitle').textContent = '根音から順に聴く';
+  $('practiceHint').textContent = '根音と5度を土台に、3度で長調・短調の色を確認します。';
 }
 
 createNoteButtons();

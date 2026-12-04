@@ -26,9 +26,9 @@
   <link rel="icon" href="icons/harmonia.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
   <title>和音アナライザー｜吹奏楽の和音分析・音程合わせ</title>
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
-<body>
+<body class="analyzer-page">
   <header class="topbar">
     <a class="brand" href="analyzer.html"><span>和音アナライザー</span></a>
     <nav class="suite-nav" aria-label="ページ"><button id="helpBtn" class="text-button">使い方</button></nav>
@@ -36,16 +36,16 @@
 
   <main>
     <section class="intro">
-      <h1>吹奏楽の和音を調べる</h1>
-      <p>吹奏楽部なら一度は耳にする「和音」。でも、和音名や音ごとの役割は、わかりづらく覚えにくいものです。鳴っている音をドイツ音名で選ぶだけで、和音の候補とそれぞれの役割をすぐに確認できます。吹奏楽やアンサンブルの音合わせにも使える無料ツールです。</p>
+      <h1>練習中の和音を、すぐ確認</h1>
+      <p>聞こえた音や譜面の音から、和音と各音の役割を確認。合奏・パート練習・個人練習に。</p>
     </section>
 
     <div class="workspace">
       <section class="panel input-panel">
-        <div class="section-heading"><div><h2>音を入力する</h2></div><button id="clearBtn" class="clear-button">すべて消す</button></div>
-        <p class="hint">各奏者が鳴らしている音をドイツ音名で選びます。同じ音名の人が複数いても、選ぶのは1回で大丈夫です。BはB♭、HはB♮です。</p>
+        <div class="section-heading"><div><span class="section-index">01</span><h2>音を選ぶ</h2></div><button id="clearBtn" class="clear-button">クリア</button></div>
+        <p class="hint">聞こえた音や譜面の音を選択　<span>B＝B♭　 H＝B♮</span></p>
         <div class="note-grid" id="noteGrid" aria-label="音を選択"></div>
-        <div class="selected-row"><div class="selected-title">選択中 <span id="noteCount">0音</span></div><div id="selectedNotes" class="selected-notes"><span class="empty">まだ音が選ばれていません</span></div></div>
+        <div class="selected-row"><div class="selected-title"><span>選択中</span><span id="noteCount">0音</span></div><div id="selectedNotes" class="selected-notes"><span class="empty">音を選ぶとここに表示されます</span></div></div>
         <div class="mobile-result" id="mobileResult" hidden><span class="step">和音候補</span><span class="mobile-chord-copy"><strong id="mobileChord">—</strong><small class="mobile-chord-reading" id="mobileChordReading" hidden></small></span><button id="jumpToResult">分析を見る</button></div>
         <label class="root-picker" id="rootPicker" hidden>根音の候補<select id="rootSelect"><option value="auto">自動で探す</option></select></label>
         <details class="advanced-controls">
@@ -59,16 +59,18 @@
       </section>
 
       <section class="panel result-panel" id="resultPanel" aria-live="polite">
-        <div class="result-top"><div><span class="step">和音候補</span><h2 id="chordName">音を選ぶと、ここに和音が表示されます</h2><p class="chord-reading" id="chordReading" hidden></p></div><span class="quality-badge" id="qualityBadge">入力待ち</span></div>
-        <p id="chordSummary" class="chord-summary">2つ以上の音名を選ぶと和音を調べられます。</p>
-        <div class="chord-listen-row" id="chordListenRow" hidden><button id="playChordBtn" class="play-chord-button" type="button">▶ 和音を聴く</button><span class="listen-note">長・短三和音は3度・5度を純正寄りに再生します。他の和音は平均律の参考音です。</span><span id="audioStatus" class="audio-status" aria-live="polite"></span></div>
+        <div class="section-heading result-section-heading"><div><span class="section-index">02</span><span class="step">分析結果</span></div><span class="quality-badge" id="qualityBadge">入力待ち</span></div>
+        <div class="result-top"><div><h2 id="chordName">和音の結果がここに出ます</h2><p class="chord-reading" id="chordReading" hidden></p></div></div>
+        <p id="chordSummary" class="chord-summary">2音以上選ぶと、和音候補と音ごとの役割を確認できます。</p>
+        <div class="chord-listen-row" id="chordListenRow" hidden><button id="playChordBtn" class="play-chord-button" type="button">▶ 和音を聴く</button><span class="listen-note">響きの確認用</span><span id="audioStatus" class="audio-status" aria-live="polite"></span></div>
         <div class="key-analysis" id="keyAnalysis" hidden></div>
-        <div class="sound-map" id="soundMap"><div class="sound-empty">各音の和音内での役割を表示します。</div></div>
+        <div class="roles-heading"><h3>音ごとの役割</h3></div>
+        <div class="sound-map" id="soundMap"><div class="sound-empty">選んだ音の役割をここに表示します。</div></div>
         <div class="insight-grid">
-          <article class="insight"><div class="insight-icon">⌕</div><div><h3>和音の読み方</h3><p id="analysisText">根音・調・最低音を合わせて候補を読み解きます。</p></div></article>
-          <article class="insight"><div class="insight-icon">♪</div><div><h3>練習で合わせる順</h3><p id="practiceHint">まず和音候補を確認します。和音が出たら、根音や5度の響きから聴き、3度や付加音の役割を順に確かめてください。</p></div></article>
+          <article class="insight"><span class="insight-number">聞く順番</span><div><h3 id="practiceTitle">土台から順に</h3><p id="practiceHint">根音と5度を聴き、3度で和音の明るさ・暗さを確認します。</p></div></article>
+          <p id="analysisText" class="analysis-note">音名を選ぶと分析が始まります。</p>
         </div>
-        <p class="disclaimer">入力された実音の音名で分析します。オクターブと同じ音の重複は区別しません。</p>
+        <p class="disclaimer">音名から判定します。オクターブと同じ音の重複は区別しません。</p>
       </section>
     </div>
 
@@ -84,12 +86,12 @@
         <article><h3>音程は前後の流れでも変わる</h3><p>学生のアカペラ五重唱を追った研究では、全体は平均律に近く、長3度は純正調寄り、短3度は平均律寄りでした。歌唱編成の結果なので他の楽器にそのまま当てはめず、音程を一律に決めない参考として示します。</p><a href="https://pubmed.ncbi.nlm.nih.gov/30149974/" target="_blank" rel="noopener noreferrer">研究概要：A Longitudinal Study of Intonation in an a cappella Singing Quintet</a></article>
       </div></details>
     </section>
-    <section class="install-callout"><div><h2>ホーム画面に追加</h2><p>合奏中もすぐに開けます。</p></div><button id="installBtn" class="install-button">追加方法を見る</button></section>
-    <details class="about-tool"><summary>このツールについて</summary><div class="about-tool-copy"><p>吹奏楽を10年以上続けている現役吹奏楽部大学生が、合奏で「それぞれの音が和音の中でどう響くか」を確かめるために作りました。</p><p>各奏者が聞き取った音をドイツ音名で選ぶと、和音候補、音ごとの役割、音程を合わせる目安、音色やバランスのポイントを確認できます。チューナーのように音高を測るのではなく、入力した音名から和音を調べるWebアプリです。吹奏楽やアンサンブルの音合わせ、合唱など、音楽を頑張る人の練習に役立ててもらうことを目指しています。</p><p>ピッチの目安は、純正寄りの響きや和音内の役割をもとにした聴き比べのヒントです。楽器や音域、音量、旋律、和声進行で聞こえ方は変わるため、特定の音をいつも高く・低くする指示ではありません。実際の演奏では、曲の調や旋律の流れを優先してください。</p><p>音を録音・送信する機能はなく、入力は端末内で分析します。</p></div></details>
+    <section class="install-callout"><div><h2>ホーム画面に追加</h2><p>練習中もすぐに開けます。</p></div><button id="installBtn" class="install-button">追加方法を見る</button></section>
+  <details class="about-tool"><summary>このツールについて</summary><div class="about-tool-copy"><p>吹奏楽を10年以上続けている現役吹奏楽部大学生が、合奏・パート練習・個人練習で和音を確かめるために作りました。</p><p>聞こえた音や譜面の音をドイツ音名で選ぶと、和音候補と各音の役割を表示します。チューナーのように音高を測るのではなく、選んだ音名から和音を調べるWebアプリです。</p><p>ピッチの目安は、和音内の役割をもとにした聴き比べのヒントです。楽器や音域、旋律、和声進行で適した音程は変わるため、固定の指示ではありません。</p><p>音を録音・送信する機能はなく、入力は端末内で分析します。</p></div></details>
   </main>
   <footer><span>和音アナライザー</span><span class="footer-note">選択した音は端末内で分析します。</span><button id="shareBtn" class="footer-share" type="button">このツールを共有</button></footer>
-  <dialog id="helpDialog"><button class="dialog-close" id="closeHelp" aria-label="閉じる">×</button><span class="step">使い方</span><h2>和音アナライザーの使い方</h2><ol><li>各奏者から、合奏で鳴っている音をドイツ音名で聞きます。</li><li>伝えられた音を選びます。同じ音名が複数人いても1回で大丈夫です。</li><li>和音候補が出たらカードを開き、各音の役割と、和音別のピッチ・音色の目安を確認します。</li><li>結果は候補です。曲の調や前後の和音とも照らし合わせてください。</li></ol><p>BはB♭、HはB♮です。オクターブは区別しません。</p></dialog>
+  <dialog id="helpDialog"><button class="dialog-close" id="closeHelp" aria-label="閉じる">×</button><span class="step">使い方</span><h2>和音アナライザーの使い方</h2><ol><li>合奏・パート練習では聞こえた音、個人練習では譜面の音を選びます。</li><li>同じ音名は1回選べば大丈夫です。</li><li>和音名と各音の役割を確認し、必要な音のカードを開きます。</li><li>候補が複数なら曲の調や前後の和音も確認します。</li></ol><p>BはB♭、HはB♮です。オクターブは区別しません。</p></dialog>
   <dialog id="installDialog"><button class="dialog-close" id="closeInstall" aria-label="閉じる">×</button><span class="step"></span><h2>ホーム画面に追加</h2><div id="installInstructions" class="install-instructions"></div><p class="install-footnote">追加後はアイコンからすぐ開けます。初回アクセス後は、ネット接続が不安定な場所でも基本画面を表示できます。</p><button id="installAction" class="dialog-action" hidden>インストール</button></dialog>
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=25"></script>
 </body>
 </html>
