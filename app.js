@@ -355,6 +355,46 @@ function keyFitsChord(candidate,key) {
   return key.mode === 'minor' && degree === 4 && candidate.chord.family === 'major';
 }
 
+function progressionHint(candidate,key) {
+  const {root,chord} = candidate;
+  const chordBySymbol = symbol => CHORDS.find(item => item.symbol === symbol);
+  const label = (note,symbol) => {
+    const definition = chordBySymbol(symbol);
+    return definition ? `${germanName(note)}${symbol}` : germanName(note);
+  };
+  if (key && keyFitsChord(candidate,key)) {
+    const degree = mod(root-key.pc);
+    const tonic = label(key.pc,key.mode === 'major' ? '' : 'm');
+    const dominant = label(key.pc+7,'7');
+    if (degree === 7) {
+      const beforeOne = key.mode === 'major' ? label(key.pc+2,'m7') : label(key.pc+2,'m7♭5');
+      const beforeTwo = label(key.pc+5,key.mode === 'major' ? '' : 'm');
+      return `例：${beforeOne}・${beforeTwo} → ${chordTitle(root,chord)} → ${tonic}`;
+    }
+    if (degree === 11 && chord.family === 'diminished') return `例：${chordTitle(root,chord)} → ${tonic}（導音→主和音）`;
+    if ((key.mode === 'major' && [2,5].includes(degree)) || (key.mode === 'minor' && [2,5].includes(degree))) {
+      return `例：${tonic} → ${chordTitle(root,chord)} → ${dominant}`;
+    }
+    if (degree === 0) return `例：${dominant} → ${chordTitle(root,chord)} → ${label(key.pc+(key.mode === 'major' ? 5 : 5),key.mode === 'major' ? '' : 'm')}`;
+  }
+  if (['7','9','13'].includes(chord.symbol)) {
+    const target = root+5;
+    return `例：${chordTitle(root,chord)} → ${label(target,key && target%12 === key.pc && key.mode === 'minor' ? 'm' : '')}`;
+  }
+  if (chord.symbol === 'sus4') return `例：${chordTitle(root,chord)} → ${label(root,'')}`;
+  if (['dim','dim7','m7♭5'].includes(chord.symbol)) {
+    const target = root+1;
+    return `例：${chordTitle(root,chord)} → ${label(target,key && target%12 === key.pc && key.mode === 'minor' ? 'm' : '')}`;
+  }
+  if (chord.symbol === 'm7') {
+    const target = root+10;
+    return `例：${chordTitle(root,chord)} → ${label(root+5,'7')} → ${label(target,key && target%12 === key.pc && key.mode === 'minor' ? 'm' : '')}`;
+  }
+  if (chord.symbol === 'm') return `例：${label(root-5,'7')} → ${chordTitle(root,chord)}`;
+  if (chord.symbol === '' || chord.symbol === 'maj7') return `例：${label(root-5,'7')} → ${chordTitle(root,chord)}`;
+  return '';
+}
+
 function roleFor(interval,chord=null) {
   if (!chord) return interval === 0
     ? ['基準音','音程を比べる基準の音']
@@ -494,7 +534,8 @@ function render() {
       const isCurrent = selectedCandidateKey
         ? keyForCandidate === selectedCandidateKey
         : !ambiguous && candidate.root === root && candidate.chord.symbol === chord?.symbol;
-      return `<button type="button" class="candidate-option${isCurrent?' selected':''}" data-candidate-key="${keyForCandidate}" aria-pressed="${isCurrent}"><span>候補${index+1}</span><strong>${chordTitle(candidate.root,candidate.chord)}${candidate.inferred?'に近い':''}</strong></button>`;
+      const progression = progressionHint(candidate,key);
+      return `<button type="button" class="candidate-option${isCurrent?' selected':''}" data-candidate-key="${keyForCandidate}" aria-pressed="${isCurrent}"><span>候補${index+1}</span><strong>${chordTitle(candidate.root,candidate.chord)}${candidate.inferred?'に近い':''}</strong>${progression?`<small>${progression}</small>`:''}</button>`;
     }).join('') + (candidates.length > 3 ? `<button type="button" class="candidate-more-toggle" aria-expanded="${showAllCandidates}">${showAllCandidates ? '候補を閉じる' : `他の候補を見る（＋${candidates.length-3}）`}</button>` : '') : '';
     candidateOptions.querySelectorAll('.candidate-option').forEach(button => button.addEventListener('click',() => {
       selectedCandidateKey = button.dataset.candidateKey;
