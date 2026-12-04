@@ -56,6 +56,7 @@ const KEYS = [
   ['D','D minor',2,'minor'],['G','G minor',7,'minor'],['C','C minor',0,'minor'],['F','F minor',5,'minor'],['B♭','B♭ minor',10,'minor'],['E♭','E♭ minor',3,'minor']
 ].map(([tonic,label,pc,mode])=>({tonic,label,pc,mode}));
 const selected = new Set();
+const selectedNextNotes = new Set();
 const $ = id => document.getElementById(id);
 const noteGrid = $('noteGrid');
 const mod = n => ((n % 12) + 12) % 12;
@@ -193,6 +194,24 @@ function createNoteButtons() {
       render();
     });
     noteGrid.append(button);
+  });
+}
+
+function createNextNoteButtons() {
+  const grid = $('nextNoteGrid');
+  NOTES.forEach(note => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'note-chip';
+    button.dataset.nextPc = note.pc;
+    button.setAttribute('aria-pressed','false');
+    button.setAttribute('aria-label', note.de + '（' + note.label + '）');
+    button.innerHTML = note.de + '<small>' + note.label + '</small>';
+    button.addEventListener('click',() => {
+      selectedNextNotes.has(note.pc) ? selectedNextNotes.delete(note.pc) : selectedNextNotes.add(note.pc);
+      render();
+    });
+    grid.append(button);
   });
 }
 
@@ -395,6 +414,27 @@ function progressionHint(candidate,key) {
   return '';
 }
 
+function progressionMatch(candidate,nextCandidates,key) {
+  const {root,chord} = candidate;
+  for (const next of nextCandidates) {
+    const movement = mod(next.root-root);
+    const nextTonicLike = ['', 'm', 'maj7', 'm7', '6', 'm6', 'add9', 'madd9'].includes(next.chord.symbol);
+    if (key && keyFitsChord(candidate,key) && keyFitsChord(next,key)) {
+      const currentDegree = mod(root-key.pc);
+      const nextDegree = mod(next.root-key.pc);
+      if (currentDegree === 7 && nextDegree === 0) return key.mode === 'major' ? 'V→I' : 'V→i';
+      if (currentDegree === 11 && chord.family === 'diminished' && nextDegree === 0) return '導音→主和音';
+      if (currentDegree === 2 && nextDegree === 7) return key.mode === 'major' ? 'ii→V' : 'ii°→V';
+      if (currentDegree === 5 && nextDegree === 7) return key.mode === 'major' ? 'IV→V' : 'iv→V';
+    }
+    if (['7','9','13'].includes(chord.symbol) && movement === 5 && nextTonicLike) return '属和音→主和音';
+    if (chord.symbol === 'm7' && movement === 5 && next.chord.symbol === '7') return 'ii→V';
+    if (['dim','dim7','m7♭5'].includes(chord.symbol) && movement === 1 && nextTonicLike) return '導音→主和音';
+    if (chord.symbol === 'sus4' && movement === 0 && next.chord.symbol === '') return 'sus4の解決';
+  }
+  return '';
+}
+
 function roleFor(interval,chord=null) {
   if (!chord) return interval === 0
     ? ['基準音','音程を比べる基準の音']
@@ -475,6 +515,11 @@ function render() {
     button.classList.toggle('selected',active);
     button.setAttribute('aria-pressed',String(active));
   });
+  $('nextNoteGrid').querySelectorAll('.note-chip').forEach(button => {
+    const active = selectedNextNotes.has(Number(button.dataset.nextPc));
+    button.classList.toggle('selected',active);
+    button.setAttribute('aria-pressed',String(active));
+  });
   $('noteCount').textContent = `${inputPcs.length}音`;
   $('resultPanel').classList.toggle('has-result',inputPcs.length >= 2);
   $('selectedNotes').innerHTML = inputPcs.length
@@ -486,6 +531,14 @@ function render() {
   const key = keyFromSelect();
   const manual = $('rootSelect').value;
   const candidates = getCandidates(pcs);
+  const nextPcs = [...selectedNextNotes].sort((a,b)=>a-b);
+  const nextCandidates = nextPcs.length >= 2 ? getCandidates(nextPcs).filter(candidate => !candidate.inferred) : [];
+  $('nextChordControls').hidden = candidates.length < 2;
+  $('clearNextChord').hidden = nextPcs.length === 0;
+  $('nextChordLabel').textContent = nextPcs.length < 2
+    ? (nextPcs.length ? '1音選択中' : '')
+    : nextCandidates.length === 1 ? `次：${chordTitle(nextCandidates[0].root,nextCandidates[0].chord)}`
+      : nextCandidates.length > 1 ? `次：和音候補${nextCandidates.length}件` : '次：和音候補なし';
   let resolved = resolveRoot(pcs,candidates,manual,key);
   const selectedCandidate = candidates.find(candidate => candidateKey(candidate) === selectedCandidateKey);
   const candidateSelected = Boolean(selectedCandidate);
@@ -534,8 +587,12 @@ function render() {
       const isCurrent = selectedCandidateKey
         ? keyForCandidate === selectedCandidateKey
         : !ambiguous && candidate.root === root && candidate.chord.symbol === chord?.symbol;
-      const progression = progressionHint(candidate,key);
-      return `<button type="button" class="candidate-option${isCurrent?' selected':''}" data-candidate-key="${keyForCandidate}" aria-pressed="${isCurrent}"><span>候補${index+1}</span><strong>${chordTitle(candidate.root,candidate.chord)}${candidate.inferred?'に近い':''}</strong>${progression?`<small>${progression}</small>`:''}</button>`;
+      const nextChordName = nextCandidates.length === 1 ? chordTitle(nextCandidates[0].root,nextCandidates[0].chord) : nextCandidates.length > 1 ? `候補${nextCandidates.length}件` : '';
+      const relation = progressionMatch(candidate,nextCandidates,key);
+      const progression = nextPcs.length >= 2
+        ? nextCandidates.length ? `次${nextChordName}：${relation ? `${relation}の例` : '別の進行もあります'}` : '次の和音候補を特定できません'
+        : progressionHint(candidate,key);
+      return `<button type="button" class="candidate-option${isCurrent?' selected':''}${relation?' context-match':''}" data-candidate-key="${keyForCandidate}" aria-pressed="${isCurrent}"><span>候補${index+1}</span><strong>${chordTitle(candidate.root,candidate.chord)}${candidate.inferred?'に近い':''}</strong>${progression?`<small>${progression}</small>`:''}</button>`;
     }).join('') + (candidates.length > 3 ? `<button type="button" class="candidate-more-toggle" aria-expanded="${showAllCandidates}">${showAllCandidates ? '候補を閉じる' : `他の候補を見る（＋${candidates.length-3}）`}</button>` : '') : '';
     candidateOptions.querySelectorAll('.candidate-option').forEach(button => button.addEventListener('click',() => {
       selectedCandidateKey = button.dataset.candidateKey;
@@ -637,6 +694,7 @@ function emptyResult() {
   $('rolesHeading').textContent = '音ごとの役割';
   const candidatePicker = $('candidatePicker');
   const candidateOptions = $('candidateOptions');
+  $('nextChordControls').hidden = true;
   if (candidatePicker) candidatePicker.hidden = true;
   if (candidateOptions) candidateOptions.innerHTML = '';
   selectedCandidateKey = null;
@@ -653,10 +711,12 @@ function emptyResult() {
 }
 
 createNoteButtons();
+createNextNoteButtons();
 createKeyOptions();
 render();
 $('playChordBtn').addEventListener('click',playSelectedChord);
-$('clearBtn').addEventListener('click',() => { selected.clear(); selectedCandidateKey=null; showAllCandidates=false; $('rootSelect').value='auto'; $('keySelect').value=''; $('bassSelect').value=''; render(); });
+$('clearBtn').addEventListener('click',() => { selected.clear(); selectedNextNotes.clear(); selectedCandidateKey=null; showAllCandidates=false; $('rootSelect').value='auto'; $('keySelect').value=''; $('bassSelect').value=''; render(); });
+$('clearNextChord').addEventListener('click',() => { selectedNextNotes.clear(); render(); });
 ['rootSelect','bassSelect','keySelect'].forEach(id => $(id).addEventListener('change',render));
 
 $('helpBtn').addEventListener('click',() => $('helpDialog').showModal());
