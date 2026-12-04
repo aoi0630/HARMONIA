@@ -27,6 +27,11 @@
   <link rel="icon" href="icons/harmonia.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
   <title>和音アナライザー｜吹奏楽の和音分析・音程合わせ</title>
+  <script>
+    if (location.hostname === 'aoi0630.github.io') {
+      location.replace('https://waon-analyzer.pages.dev/analyzer.html' + location.search + location.hash);
+    }
+  </script>
   <link rel="stylesheet" href="style.css?v=28">
 </head>
 <body class="analyzer-page">
