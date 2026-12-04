@@ -26,7 +26,7 @@
   <link rel="icon" href="icons/harmonia.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
   <title>和音アナライザー｜吹奏楽の和音分析・音程合わせ</title>
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body class="analyzer-page">
   <header class="topbar">
@@ -63,6 +63,7 @@
         <div class="result-top"><div><h2 id="chordName">和音の結果がここに出ます</h2><p class="chord-reading" id="chordReading" hidden></p></div></div>
         <p id="chordSummary" class="chord-summary">2音以上選ぶと、和音候補と音ごとの役割を確認できます。</p>
         <aside id="analysisExplanation" class="analysis-explanation" hidden aria-live="polite"><span id="analysisHeading" class="analysis-explanation-heading">分析のポイント</span><p id="analysisText" class="analysis-note"></p></aside>
+        <section id="candidateGuidance" class="candidate-guidance" hidden aria-label="候補ごとのポイント"><h3>候補ごとのポイント</h3><div id="candidateGuidanceList"></div></section>
         <div class="chord-listen-row" id="chordListenRow" hidden><button id="playChordBtn" class="play-chord-button" type="button">▶ 和音を聴く</button><span class="listen-note">響きの確認用</span><span id="audioStatus" class="audio-status" aria-live="polite"></span></div>
         <div class="key-analysis" id="keyAnalysis" hidden></div>
         <div class="roles-heading"><h3 id="rolesHeading">音ごとの役割</h3></div>
@@ -93,6 +94,6 @@
   <dialog id="helpDialog"><button class="dialog-close" id="closeHelp" aria-label="閉じる">×</button><span class="step">使い方</span><h2>和音アナライザーの使い方</h2><ol><li>合奏・パート練習では聞こえた音、個人練習では譜面の音を選びます。</li><li>同じ音名は1回選べば大丈夫です。</li><li>和音名と各音の役割を確認し、必要な音のカードを開きます。</li><li>候補が複数なら曲の調や前後の和音も確認します。</li></ol><p>BはB♭、HはB♮です。オクターブは区別しません。</p></dialog>
   <dialog id="installDialog"><button class="dialog-close" id="closeInstall" aria-label="閉じる">×</button><span class="step"></span><h2>ホーム画面に追加</h2><div id="installInstructions" class="install-instructions"></div><p class="install-footnote">追加後はアイコンからすぐ開けます。初回アクセス後は、ネット接続が不安定な場所でも基本画面を表示できます。</p><button id="installAction" class="dialog-action" hidden>インストール</button></dialog>
       <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <script defer src="app.js?v=30"></script>
+  <script defer src="app.js?v=32"></script>
 </body>
 </html>

@@ -473,7 +473,39 @@ function render() {
   $('qualityBadge').classList.toggle('none',!chord && !ambiguous && !inferred && pcs.length >= 3);
   $('resultPanel').classList.toggle('ambiguous',ambiguous);
   $('resultPanel').classList.toggle('inferred',inferred);
-  $('rolesHeading').textContent = inferred ? '候補との音の照合' : chord ? '音ごとの役割' : pcs.length === 2 ? '2音の関係' : '選んだ音の音程';
+  $('rolesHeading').textContent = ambiguous ? '候補1を基準にした音の役割（仮）' : inferred ? '候補との音の照合' : chord ? '音ごとの役割' : pcs.length === 2 ? '2音の関係' : '選んだ音の音程';
+  $('candidateGuidance').hidden = !ambiguous;
+  if (ambiguous) {
+    $('candidateGuidanceList').innerHTML = candidates.map((candidate,index) => {
+      const candidateTitle = chordTitle(candidate.root,candidate.chord);
+      const roles = pcs.map(pc => `${germanName(pc)}：${roleFor(mod(pc-candidate.root),candidate.chord)[0]}`).join('　・　');
+      const keyClue = key
+        ? keyFitsChord(candidate,key)
+          ? `${key.label}の音階に沿う候補です。`
+          : `${key.label}の音階外の音を含みます。臨時記号や借用和音の可能性も確認します。`
+        : '曲の調を選ぶと、候補が調と合うか比較できます。';
+      const bassClue = bass === null
+        ? '最低音を指定すると、根音・転回形との関係を比べられます。'
+        : mod(bass-candidate.root) === 0
+          ? `最低音 ${germanName(bass)} はこの候補の根音です。`
+          : candidate.chord.iv.includes(mod(bass-candidate.root))
+            ? `最低音 ${germanName(bass)} はこの候補の${roleFor(mod(bass-candidate.root),candidate.chord)[0]}です。`
+            : `最低音 ${germanName(bass)} はこの候補の構成音に含まれません。`;
+      const progressClue = candidate.chord.family === 'diminished'
+        ? '次の和音へ半音で進む音を譜面で確かめます。'
+        : candidate.chord.family === 'suspended'
+          ? '2度・4度の音が次でどこへ進むかを確かめます。'
+          : candidate.chord.family === 'major' || candidate.chord.family === 'minor'
+            ? '候補の根音から3度の音を聴き、長調・短調の色を確かめます。'
+            : candidate.chord.text;
+      const difference = candidate.inferred
+        ? `近い候補です。${candidate.missing.map(interval=>`${germanName(candidate.root+interval)}が不足`).concat(candidate.extra.map(interval=>`${germanName(candidate.root+interval)}が追加`)).join('、')}。`
+        : '';
+      return `<article class="candidate-guidance-row"><h4>${index+1}. ${candidateTitle}${candidate.inferred?'に近い構成':''}</h4><p class="candidate-roles">この候補での役割：${roles}</p>${difference?`<p>${difference}</p>`:''}<p>${keyClue} ${bassClue}</p><p class="candidate-point">聴くポイント：${progressClue}</p></article>`;
+    }).join('');
+  } else {
+    $('candidateGuidanceList').innerHTML = '';
+  }
 
   const inversion = inversionFor(chord,root,bass);
   let summary = chord ? '' : pcs.length < 3
@@ -515,7 +547,7 @@ function render() {
 
   if (ambiguous) {
     $('analysisHeading').textContent = '候補が一つに決まらない理由';
-    $('analysisText').textContent = '同じ音の組み合わせでも、どの音を根音として聴くかで和音名が変わります。曲の調・実際の最低音・前後の和音を合わせると絞り込めます。';
+    $('analysisText').textContent = '同じ音の組み合わせでも、どの音を根音として聴くかで和音名と各音の役割が変わります。下の音ごとの役割は候補1を基準にした仮表示です。上の候補ごとのポイントを見比べ、曲の調・実際の最低音・前後の和音を合わせて判断します。';
   } else if (inferred) {
     $('analysisHeading').textContent = '近い候補として表示する理由';
     $('analysisText').textContent = '入力音と候補の構成音は完全一致していません。譜面の臨時記号、最低音、前後の和音を確認してください。経過音など、和音に含まれない音が混ざっている場合もあります。';
@@ -552,6 +584,8 @@ function emptyResult() {
   $('qualityBadge').classList.remove('active');
   $('qualityBadge').classList.remove('approx','none');
   $('rolesHeading').textContent = '音ごとの役割';
+  $('candidateGuidance').hidden = true;
+  $('candidateGuidanceList').innerHTML = '';
   $('chordSummary').textContent = '2音以上選ぶと、和音候補と音ごとの役割を確認できます。';
   $('chordSummary').hidden = false;
   $('keyAnalysis').hidden = true;
