@@ -195,6 +195,10 @@ footer{height:62px;font-size:11px}
 .analyzer-page .quality-badge.approx{background:#fff1d8;color:#694b13}
 .analyzer-page .quality-badge.none{background:#f9e9e7;color:#8b3028}
 .analyzer-page .result-panel.inferred .result-top h2{font-size:clamp(25px,2.5vw,33px);line-height:1.3;letter-spacing:-.02em;color:#654b19}
+.analyzer-page .analysis-explanation{margin:0 0 17px;padding:12px 15px;border:1px solid #dce8dd;border-left:3px solid #6d9876;border-radius:10px;background:#f4f8f4}
+.analyzer-page .analysis-explanation[hidden]{display:none}
+.analyzer-page .analysis-explanation-heading{display:block;margin:0 0 5px;color:#24583a;font-size:13px;font-weight:750}
+.analyzer-page .analysis-explanation .analysis-note{margin:0;color:#3f5145;font-size:14px;line-height:1.65}
 .analyzer-page .chord-summary{margin:13px 0 17px;padding:11px 13px;border-left:3px solid #80a88a;border-radius:0 9px 9px 0;background:#f5f8f5;color:#34483b;font-size:15px;line-height:1.55;font-weight:600}
 .analyzer-page .chord-listen-row{gap:9px 12px;margin:0 0 18px}
 .analyzer-page .play-chord-button{min-height:46px;padding:10px 17px;border-radius:11px;background:#174d36;border-color:#174d36;font-size:14px}

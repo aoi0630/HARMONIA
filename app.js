@@ -496,19 +496,23 @@ function render() {
   }).join('');
 
   if (ambiguous) {
-    $('analysisText').textContent = '各音の役割は、候補の先頭を基準にした仮表示です。';
+    $('analysisHeading').textContent = '候補が一つに決まらない理由';
+    $('analysisText').textContent = '同じ音の組み合わせでも、どの音を根音として聴くかで和音名が変わります。曲の調・実際の最低音・前後の和音を合わせると絞り込めます。';
   } else if (inferred) {
-    $('analysisText').textContent = '近い構成からの推定です。譜面の臨時記号や前後の和音を確認してください。';
+    $('analysisHeading').textContent = '近い候補として表示する理由';
+    $('analysisText').textContent = '入力音と候補の構成音は完全一致していません。譜面の臨時記号、最低音、前後の和音を確認してください。経過音など、和音に含まれない音が混ざっている場合もあります。';
   } else if (chord) {
     const degreeText = keyInfo && key ? `${key.label}の${keyInfo.label}です。` : '';
     const bassText = bass !== null ? `低音 ${germanName(bass)}は${inversion || '和音外の音'}です。` : '';
+    $('analysisHeading').textContent = '調・最低音からの補足';
     $('analysisText').textContent = degreeText || bassText;
   } else {
+    $('analysisHeading').textContent = pcs.length < 3 ? 'まだ和音名が決まらない理由' : '候補が見つからない理由';
     $('analysisText').textContent = pcs.length < 3
-      ? '2音だけでは和音名や各音の役割は決まりません。'
-      : '和音候補なし。選んだ音の音程を表示しています。調・譜面・前後の和音も確認してください。';
+      ? '2音だけでは根音や長調・短調が一つに決まらない場合があります。譜面でもう1音、特に3度にあたる音がないか確認してください。'
+      : '登録候補に一致する和音がありません。選んだ音の間隔を表示しています。和音に含まれない音が混ざる場合もあるため、譜面・調・前後の和音を確認します。';
   }
-  $('analysisText').hidden = !ambiguous && !inferred && chord && !$('analysisText').textContent;
+  $('analysisExplanation').hidden = Boolean(!ambiguous && !inferred && chord && !$('analysisText').textContent);
   const practice = practiceAdvice(chord,ambiguous,inferred);
   $('practiceTitle').textContent = practice.title;
   $('practiceHint').textContent = practice.text;
@@ -534,8 +538,9 @@ function emptyResult() {
   $('chordSummary').hidden = false;
   $('keyAnalysis').hidden = true;
   $('soundMap').innerHTML = '<div class="sound-empty">選んだ音の役割をここに表示します。</div>';
+  $('analysisHeading').textContent = '分析のポイント';
   $('analysisText').textContent = '音名を選ぶと分析が始まります。';
-  $('analysisText').hidden = false;
+  $('analysisExplanation').hidden = true;
   $('practiceTitle').textContent = '根音から順に聴く';
   $('practiceHint').textContent = '根音と5度を土台に、3度で長調・短調の色を確認します。';
 }
