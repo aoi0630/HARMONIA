@@ -67,6 +67,7 @@ let audioContext = null;
 let activeChordAudio = null;
 let currentChordAudio = null;
 let selectedCandidateKey = null;
+let showAllCandidates = false;
 const candidateKey = candidate => `${candidate.root}:${candidate.chord.symbol}:${candidate.inferred ? 'near' : 'exact'}`;
 
 function resetChordAudio(message = '') {
@@ -188,6 +189,7 @@ function createNoteButtons() {
     button.addEventListener('click', () => {
       selected.has(note.pc) ? selected.delete(note.pc) : selected.add(note.pc);
       selectedCandidateKey = null;
+      showAllCandidates = false;
       render();
     });
     noteGrid.append(button);
@@ -460,8 +462,8 @@ function render() {
   let title = chord ? chordTitle(root,chord,bass) : pcs.length === 2 ? '2音の関係' : '和音候補なし';
   let reading = chord ? chordPronunciation(root,chord,bass) : '';
   if (ambiguous) {
-    title = candidates.map(item => `${chordTitle(item.root,item.chord)}${item.inferred?'に近い構成':''}`).join(' または ') + '（候補）';
-    reading = candidates.map(item => chordPronunciation(item.root,item.chord)).join('、または');
+    title = `和音候補が${candidates.length}件`;
+    reading = '';
   } else if (inferred && chord) {
     title = `${chordTitle(root,chord)}に近い構成`;
     reading = `推定候補：${chordPronunciation(root,chord)}`;
@@ -486,25 +488,30 @@ function render() {
   const candidateOptions = $('candidateOptions');
   if (candidatePicker && candidateOptions) {
     candidatePicker.hidden = candidates.length < 2;
-    candidateOptions.innerHTML = candidates.length > 1 ? candidates.map((candidate,index) => {
+    const visibleCandidates = showAllCandidates ? candidates : candidates.slice(0,3);
+    candidateOptions.innerHTML = candidates.length > 1 ? visibleCandidates.map((candidate,index) => {
       const keyForCandidate = candidateKey(candidate);
       const isCurrent = selectedCandidateKey
         ? keyForCandidate === selectedCandidateKey
         : !ambiguous && candidate.root === root && candidate.chord.symbol === chord?.symbol;
       return `<button type="button" class="candidate-option${isCurrent?' selected':''}" data-candidate-key="${keyForCandidate}" aria-pressed="${isCurrent}"><span>候補${index+1}</span><strong>${chordTitle(candidate.root,candidate.chord)}${candidate.inferred?'に近い':''}</strong></button>`;
-    }).join('') : '';
+    }).join('') + (candidates.length > 3 ? `<button type="button" class="candidate-more-toggle" aria-expanded="${showAllCandidates}">${showAllCandidates ? '候補を閉じる' : `他の候補を見る（＋${candidates.length-3}）`}</button>` : '') : '';
     candidateOptions.querySelectorAll('.candidate-option').forEach(button => button.addEventListener('click',() => {
       selectedCandidateKey = button.dataset.candidateKey;
       $('rootSelect').value = 'auto';
       render();
     }));
+    candidateOptions.querySelector('.candidate-more-toggle')?.addEventListener('click',() => {
+      showAllCandidates = !showAllCandidates;
+      render();
+    });
   }
 
   const inversion = inversionFor(chord,root,bass);
   let summary = chord ? '' : pcs.length < 3
     ? 'この2音だけでは和音名や各音の役割は決まりません。音名上の隔たりを表示しています。'
     : `選んだ音の間隔を、基準音 ${germanName(root)} から表示しています。`;
-  if (ambiguous) summary = `和音候補が${candidates.length}通りあります。曲の調・最低音・前後の和音で絞り込めます。`;
+  if (ambiguous) summary = '音名だけでは根音を決められません。';
   if (candidateSelected) summary = `${chordTitle(root,chord,bass)}を選択中です。候補を切り替えると、各音の役割と練習ポイントも切り替わります。`;
   if (inferred && chord && !candidateSelected) {
     const missingNames = resolved.missing.map(interval => germanName(root+interval));
@@ -526,7 +533,7 @@ function render() {
   const openDetails = new Set([...$('soundMap').querySelectorAll('details[open]')].map(detail => Number(detail.dataset.pc)));
   const adviceChord = (ambiguous || inferred) && !candidateSelected || !chord ? null : chord;
   $('soundMap').innerHTML = ambiguous
-    ? '<div class="sound-empty">上の候補を選ぶと、その和音での音ごとの役割とアドバイスが表示されます。</div>'
+    ? ''
     : pcs.map((pc,index) => {
     const interval = intervals[index];
     const dyad = pcs.length === 2;
@@ -542,13 +549,13 @@ function render() {
   }).join('');
 
   if (ambiguous) {
-    $('analysisHeading').textContent = '候補を選んで詳しく見る';
-    $('analysisText').textContent = '音名だけでは根音を一つに決められません。上から候補を選ぶと、その和音に合わせた音ごとの役割と練習ポイントが表示されます。';
+    $('analysisHeading').textContent = '候補を選ぶ';
+    $('analysisText').textContent = '選んだ和音の音ごとの役割と練習ポイントが表示されます。';
   } else if (candidateSelected) {
     const keyText = key ? (keyFitsChord({root,chord},key) ? `${key.label}の音階に沿う候補です。` : `${key.label}の音階外の音を含みます。譜面の臨時記号も確認してください。`) : '曲の調が分かると、この候補との相性も確認できます。';
     const bassText = bass === null ? '最低音が分かる場合は指定すると、根音との関係を確認できます。' : `最低音 ${germanName(bass)} はこの候補では${chord.iv.includes(mod(bass-root)) ? roleFor(mod(bass-root),chord)[0] : '構成音外'}です。`;
     $('analysisHeading').textContent = '選択した候補のポイント';
-    $('analysisText').textContent = `${chord.text} ${keyText} ${bassText}前後の和音へ音がどう進むかも、譜面で確かめてください。`;
+    $('analysisText').textContent = [chord.text, key ? keyText : '', bass !== null ? bassText : ''].filter(Boolean).join(' ');
   } else if (inferred && !candidateSelected) {
     $('analysisHeading').textContent = '近い候補として表示する理由';
     $('analysisText').textContent = '入力音と候補の構成音は完全一致していません。譜面の臨時記号、最低音、前後の和音を確認してください。経過音など、和音に含まれない音が混ざっている場合もあります。';
@@ -592,6 +599,7 @@ function emptyResult() {
   if (candidatePicker) candidatePicker.hidden = true;
   if (candidateOptions) candidateOptions.innerHTML = '';
   selectedCandidateKey = null;
+  showAllCandidates = false;
   $('chordSummary').textContent = '2音以上選ぶと、和音候補と音ごとの役割を確認できます。';
   $('chordSummary').hidden = false;
   $('keyAnalysis').hidden = true;
@@ -607,7 +615,7 @@ createNoteButtons();
 createKeyOptions();
 render();
 $('playChordBtn').addEventListener('click',playSelectedChord);
-$('clearBtn').addEventListener('click',() => { selected.clear(); selectedCandidateKey=null; $('rootSelect').value='auto'; $('keySelect').value=''; $('bassSelect').value=''; render(); });
+$('clearBtn').addEventListener('click',() => { selected.clear(); selectedCandidateKey=null; showAllCandidates=false; $('rootSelect').value='auto'; $('keySelect').value=''; $('bassSelect').value=''; render(); });
 ['rootSelect','bassSelect','keySelect'].forEach(id => $(id).addEventListener('change',render));
 
 $('helpBtn').addEventListener('click',() => $('helpDialog').showModal());
