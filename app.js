@@ -119,7 +119,9 @@ async function playSelectedChord() {
     });
     const rootFrequency = midi => 440 * Math.pow(2, (midi - 69) / 12);
     const bassTone = bass === null ? null : tones.find(tone => tone.pc === bass);
-    const referenceFrequency = bassTone ? rootFrequency(48 + bass) : rootFrequency(48 + root);
+    // Keep the demo in a middle register: phone speakers reproduce C3 and
+    // nearby bass notes poorly, while C4–B4 remains clear on small speakers.
+    const referenceFrequency = bassTone ? rootFrequency(60 + bass) : rootFrequency(60 + root);
     const referenceRatio = bassTone ? bassTone.ratio : 1;
     const pitches = tones.map(tone => {
       let relativeRatio = tone.ratio / referenceRatio;
