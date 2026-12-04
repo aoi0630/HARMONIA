@@ -586,3 +586,14 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
   $('installBtn').textContent='ホーム画面から起動中'; $('installBtn').disabled=true;
 }
 if ('serviceWorker' in navigator) window.addEventListener('load',() => navigator.serviceWorker.register('sw.js').catch(() => {}));
+
+
+const resultFeedback = ['chordName','mobileChord','qualityBadge'].map($).filter(Boolean);
+if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const resultObserver = new MutationObserver(() => {
+    window.gsap.fromTo(resultFeedback, {opacity:0.72}, {
+      opacity:1, duration:0.18, ease:'power1.out', overwrite:true
+    });
+  });
+  resultFeedback.forEach(element => resultObserver.observe(element, {childList:true, characterData:true, subtree:true}));
+}
