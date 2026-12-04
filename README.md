@@ -30,8 +30,10 @@
 
 入力した音はサーバーへ送信・保存せず、端末内で処理します。ページ下部の共有リンクから、アプリを他の奏者へ送れます。
 
-## GitHub Pages
+## 公開先
 
-公開する場合は、GitHubリポジトリの **Settings → Pages → Build and deployment** で `Deploy from a branch` を選び、`main` ブランチの `/ (root)` を指定します。公開後はスマートフォンとPCの両方で確認してください。ホーム画面への追加とオフライン表示はHTTPSで利用できます。
+公開先は Cloudflare Pages です。GitHub の `main` ブランチに変更を push すると、自動でビルド・公開されます。静的ファイルをリポジトリのルートから配信し、ビルドコマンドは使いません。
 
-検索結果への表示は公開直後に始まるとは限りません。公開URLをGoogle Search Consoleに登録し、`sitemap.xml` を送信してインデックス状況を確認できます。
+公開URL: https://waon-analyzer.pages.dev/
+
+検索結果への表示は公開直後に始まるとは限りません。Google Search Consoleには新しい公開URLを登録し、`https://waon-analyzer.pages.dev/sitemap.xml` を送信してインデックス状況を確認します。
