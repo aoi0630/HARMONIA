@@ -4,7 +4,7 @@
   "short_name": "和音アナライザー",
   "description": "譜面の音から和音候補と各音の役割を調べます。",
   "lang": "ja",
-  "start_url": "./analyzer.html",
+  "start_url": "./analyzer",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6f2",
