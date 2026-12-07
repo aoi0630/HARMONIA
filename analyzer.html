@@ -32,7 +32,7 @@
       location.replace('https://waon-analyzer.pages.dev/analyzer' + location.search + location.hash);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="stylesheet" href="style.css?v=30">
 </head>
 <body class="analyzer-page">
   <header class="topbar">
@@ -52,7 +52,7 @@
         <p class="hint">聞こえた音や譜面の音を選択　<span>B＝B♭　 H＝B♮</span></p>
         <div class="note-grid" id="noteGrid" aria-label="音を選択"></div>
         <div class="selected-row"><div class="selected-title"><span>選択中</span><span id="noteCount">0音</span></div><div id="selectedNotes" class="selected-notes"><span class="empty">音を選ぶとここに表示されます</span></div></div>
-        <div class="mobile-result" id="mobileResult" hidden><span class="step">和音候補</span><span class="mobile-chord-copy"><strong id="mobileChord">—</strong><small class="mobile-chord-reading" id="mobileChordReading" hidden></small></span><button id="jumpToResult">結果を見る <span aria-hidden="true">↓</span></button></div>
+        <div class="mobile-result" id="mobileResult" hidden><span class="step">和音候補</span><span class="mobile-chord-copy"><strong id="mobileChord">—</strong><small class="mobile-chord-reading" id="mobileChordReading" hidden></small></span></div>
         <label class="root-picker" id="rootPicker" hidden>根音の候補<select id="rootSelect"><option value="auto">自動で探す</option></select></label>
         <details class="advanced-controls">
           <summary>調性・最低音を指定（任意）</summary>
@@ -100,6 +100,6 @@
   <dialog id="helpDialog"><button class="dialog-close" id="closeHelp" aria-label="閉じる">×</button><span class="step">使い方</span><h2>和音アナライザーの使い方</h2><ol><li>合奏・パート練習では聞こえた音、個人練習では譜面の音を選びます。</li><li>同じ音名は1回選べば大丈夫です。</li><li>和音名と各音の役割を確認し、必要な音のカードを開きます。</li><li>候補が複数なら、候補ごとの手がかりを譜面と照らし合わせます。</li></ol><p>BはB♭、HはB♮です。オクターブは区別しません。</p></dialog>
   <dialog id="installDialog"><button class="dialog-close" id="closeInstall" aria-label="閉じる">×</button><span class="step"></span><h2>ホーム画面に追加</h2><div id="installInstructions" class="install-instructions"></div><p class="install-footnote">追加後はアイコンからすぐ開けます。初回アクセス後は、ネット接続が不安定な場所でも基本画面を表示できます。</p><button id="installAction" class="dialog-action" hidden>インストール</button></dialog>
       <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <script defer src="app.js?v=37"></script>
+  <script defer src="app.js?v=38"></script>
 </body>
 </html>
