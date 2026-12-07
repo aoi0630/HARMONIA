@@ -8,13 +8,13 @@
   <meta name="theme-color" content="#f4f6f2">
   <meta name="description" content="吹奏楽や合奏の音合わせに。ドイツ音名で鳴っている音を選ぶと、和音名・構成音の役割・音程や響きの目安を確認できます。スマホで使える無料ツールです。">
   <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://waon-analyzer.pages.dev/analyzer.html">
+  <link rel="canonical" href="https://waon-analyzer.pages.dev/analyzer">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="和音アナライザー">
   <meta property="og:title" content="和音アナライザー｜吹奏楽の和音分析・音程合わせ">
   <meta property="og:description" content="吹奏楽や合奏の音合わせに。聞こえた音をドイツ音名で選び、和音名と各音の役割、響きの目安を確認できます。">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://waon-analyzer.pages.dev/analyzer.html">
+  <meta property="og:url" content="https://waon-analyzer.pages.dev/analyzer">
   <meta property="og:image" content="https://waon-analyzer.pages.dev/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,14 +29,14 @@
   <title>和音アナライザー｜吹奏楽の和音分析・音程合わせ</title>
   <script>
     if (location.hostname === 'aoi0630.github.io') {
-      location.replace('https://waon-analyzer.pages.dev/analyzer.html' + location.search + location.hash);
+      location.replace('https://waon-analyzer.pages.dev/analyzer' + location.search + location.hash);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=28">
+  <link rel="stylesheet" href="style.css?v=29">
 </head>
 <body class="analyzer-page">
   <header class="topbar">
-    <a class="brand" href="analyzer.html"><span>和音アナライザー</span></a>
+    <a class="brand" href="/analyzer"><span>和音アナライザー</span></a>
     <nav class="suite-nav" aria-label="ページ"><button id="helpBtn" class="text-button">使い方</button></nav>
   </header>
 
@@ -52,7 +52,7 @@
         <p class="hint">聞こえた音や譜面の音を選択　<span>B＝B♭　 H＝B♮</span></p>
         <div class="note-grid" id="noteGrid" aria-label="音を選択"></div>
         <div class="selected-row"><div class="selected-title"><span>選択中</span><span id="noteCount">0音</span></div><div id="selectedNotes" class="selected-notes"><span class="empty">音を選ぶとここに表示されます</span></div></div>
-        <div class="mobile-result" id="mobileResult" hidden><span class="step">和音候補</span><span class="mobile-chord-copy"><strong id="mobileChord">—</strong><small class="mobile-chord-reading" id="mobileChordReading" hidden></small></span><button id="jumpToResult">分析を見る</button></div>
+        <div class="mobile-result" id="mobileResult" hidden><span class="step">和音候補</span><span class="mobile-chord-copy"><strong id="mobileChord">—</strong><small class="mobile-chord-reading" id="mobileChordReading" hidden></small></span><button id="jumpToResult">結果を見る <span aria-hidden="true">↓</span></button></div>
         <label class="root-picker" id="rootPicker" hidden>根音の候補<select id="rootSelect"><option value="auto">自動で探す</option></select></label>
         <details class="advanced-controls">
           <summary>調性・最低音を指定（任意）</summary>
