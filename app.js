@@ -714,7 +714,6 @@ $('shareBtn').addEventListener('click',async () => {
 });
 $('closeInstall').addEventListener('click',() => installDialog.close());
 $('installAction').addEventListener('click',async () => { installDialog.close(); await installApp(); });
-$('jumpToResult').addEventListener('click',() => $('resultPanel').scrollIntoView({behavior:'smooth',block:'start'}));
 window.addEventListener('beforeinstallprompt',event => { event.preventDefault(); installPromptEvent = event; });
 window.addEventListener('appinstalled',() => { $('installBtn').textContent='追加済み'; $('installBtn').disabled=true; });
 if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) {
