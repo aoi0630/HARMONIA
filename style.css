@@ -486,9 +486,9 @@ footer{height:62px;font-size:11px}
   pointer-events:none;
   background-image:url("icons/horn-watermark.svg");
   background-repeat:no-repeat;
-  background-position:center 54%;
-  background-size:min(72vw, 860px) auto;
-  opacity:.10;
+  background-position:68% 50%;
+  background-size:min(62vw, 760px) auto;
+  opacity:.11;
 }
 .analyzer-page>.topbar,.analyzer-page>main,.analyzer-page>footer{position:relative;z-index:1}
 .analyzer-page .topbar{background:#fff;border-bottom-color:#9ca3af}
@@ -573,3 +573,4 @@ footer{height:62px;font-size:11px}
 .analyzer-page .dialog-action{background:#14532d;color:#fff}
 .analyzer-page :focus-visible{outline-color:#2563eb}
 @media(prefers-reduced-transparency:reduce){.analyzer-page::before{opacity:.04}}
+@media(max-width:600px){.analyzer-page::before{background-position:68% 48%;background-size:94vw auto;opacity:.045}}

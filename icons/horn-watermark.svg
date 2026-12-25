@@ -1,19 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700">
-  <g fill="none" stroke="#617067" stroke-linecap="round" stroke-linejoin="round">
-    <path stroke-width="42" d="M370 282C467 208 619 217 670 310c55 101-8 229-133 245-122 16-218-70-198-177 10-54 44-83 85-111"/>
-    <path stroke-width="34" d="M389 311c59-48 144-43 174 10 34 60-5 134-76 144-70 10-124-39-112-98 6-28 21-45 42-57"/>
-    <path stroke-width="32" d="M379 339c-58-12-97-53-133-101-36-48-87-75-158-81 54 52 69 120 68 195-1 74-18 140-71 194 70-7 122-34 158-81 39-52 78-92 137-105"/>
-    <path stroke-width="30" d="M648 284c40-29 78-47 125-47h40m-169 194c42 34 81 53 132 53h36"/>
-    <path stroke-width="28" d="M775 237v-50h28v50m-16 247v51h28v-51"/>
-    <path stroke-width="22" d="M811 237h38v-24h23m-69 271h46v25h15"/>
-    <path stroke-width="18" d="M871 213h23m-18 320h24"/>
-  </g>
-  <g fill="#617067">
-    <rect x="696" y="278" width="30" height="95" rx="10"/>
-    <rect x="733" y="264" width="30" height="109" rx="10"/>
-    <rect x="770" y="250" width="30" height="123" rx="10"/>
-    <circle cx="711" cy="267" r="14"/>
-    <circle cx="748" cy="253" r="14"/>
-    <circle cx="785" cy="239" r="14"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" fill="none">
+  <g stroke="#183d2b" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bell and lead pipe -->
+    <path d="M355 246c73-38 131-100 191-158 24-23 53-39 91-42-15 34-18 65-15 98 4 44 20 79 46 105-37-8-68-5-98 9-66 30-123 77-186 113" fill="#183d2b" stroke="none"/>
+    <path d="M344 259c87-35 148-110 208-170 24-24 47-35 75-39" stroke-width="13"/>
+    <path d="M420 365c73-4 130-46 188-73 24-11 43-12 60-8" stroke-width="11"/>
+    <!-- Coiled tubing -->
+    <path d="M357 222c-33-39-88-49-129-22-48 31-54 101-13 140 26 25 64 31 97 20" stroke-width="20"/>
+    <path d="M350 235c-28-22-66-24-94-5-34 24-38 73-9 100 18 17 43 21 65 14" stroke-width="12"/>
+    <path d="M314 354c-59 34-105 22-136-17-34-43-26-108 17-143 12-10 26-17 41-20" stroke-width="15"/>
+    <path d="M301 375c-71 52-158 42-202-22-46-66-31-158 34-204 23-16 49-25 77-26" stroke-width="16"/>
+    <path d="M299 390c-83 67-198 56-256-20-61-80-43-197 39-256 34-24 74-36 115-34" stroke-width="9"/>
+    <!-- Valve block, three pistons and buttons -->
+    <path d="M282 258c32-9 64-7 91 7l66 34-15 86-76 29c-31 12-65 13-97 3l-29-9 10-124z" stroke-width="13"/>
+    <path d="M306 265v-61m48 71v-82m48 106v-75" stroke-width="13"/>
+    <path d="M292 196h29m18-9h29m18 12h29" stroke-width="11"/>
+    <path d="M302 296v57m48-49v65m48-48v45" stroke-width="10"/>
+    <!-- Bell throat -->
+    <path d="M387 312c28-4 51-18 75-36" stroke-width="18"/>
   </g>
 </svg>
