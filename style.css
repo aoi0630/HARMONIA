@@ -358,3 +358,107 @@ footer{height:62px;font-size:11px}
   .feedback-content{padding:10px 10px 12px}
   .feedback-content iframe{height:660px}
 }
+
+/* Dark editorial palette: charcoal surfaces, warm paper text, restrained brass accent. */
+.analyzer-page{
+  color-scheme:dark;
+  --ink:#eeeae2;
+  --muted:#b7b3aa;
+  --line:#3a3b3d;
+  --paper:#101112;
+  --white:#1b1c1e;
+  --green:#b49b69;
+  --mint:#252525;
+  color:var(--ink);
+  background:#101112;
+}
+.analyzer-page .topbar{background:#141516;border-bottom-color:#333436}
+.analyzer-page .brand{color:#f2eee6}
+.analyzer-page .text-button{color:#d0bd91}
+.analyzer-page .intro h1{color:#f2eee6}
+.analyzer-page .intro p,.analyzer-page .hint,.analyzer-page .step{color:#b7b3aa}
+.analyzer-page .hint span,.analyzer-page .section-heading h2{color:#eeeae2}
+.analyzer-page .panel{background:#1a1b1d;border-color:#393a3c;box-shadow:0 3px 12px #0003}
+.analyzer-page .section-index{background:#292725;color:#d2bd8b}
+.analyzer-page .clear-button{background:#222325;border-color:#454649;color:#e1ddd4}
+.analyzer-page .note-chip{background:#222325;border-color:#424346;color:#f0ece4}
+.analyzer-page .note-chip small{color:#aaa69e}
+.analyzer-page .note-chip:hover{background:#2b2c2e;border-color:#a18c60}
+.analyzer-page .note-chip.selected{background:#b49b69;border-color:#b49b69;color:#171614;box-shadow:none}
+.analyzer-page .note-chip.selected small{color:#29261f}
+.analyzer-page .selected-row,.analyzer-page .candidate-picker,.analyzer-page .sound-empty{background:#202123;border-color:#3b3c3e}
+.analyzer-page .key-analysis{background:#242321;border-color:#49443a}
+.analyzer-page .key-analysis .key-label,.analyzer-page .key-analysis>span:last-child{color:#c3bfb6}
+.analyzer-page .key-analysis strong{color:#e8d6ad}
+.analyzer-page .note-source{background:#202123;border-color:#3b3c3e}
+.analyzer-page .note-source legend,.analyzer-page .note-source label,.analyzer-page .field-note{color:#c3bfb6}
+.analyzer-page .note-source input{accent-color:#b49b69}
+.analyzer-page .home-hint{background:#222321;border-color:#3d3d39;color:#d7d1c7}
+.analyzer-page .home-hint-icon{background:#302d26;color:#e5d2a4}
+.analyzer-page .home-hint button{color:#d0bd91}
+.analyzer-page .selected-title,.analyzer-page .candidate-picker-label{color:#e6e1d8}
+.analyzer-page .selected-title span:last-child,.analyzer-page .empty{color:#b7b3aa}
+.analyzer-page .selected-pill{background:#393326;color:#e5d2a4}
+.analyzer-page .advanced-controls{border-color:#38393b;color:#d2cec5}
+.analyzer-page .advanced-controls summary,.analyzer-page .advanced-grid label{color:#e2ddd4}
+.analyzer-page .advanced-controls>p{color:#b7b3aa}
+.analyzer-page select,.analyzer-page .root-picker select{background:#222325;border-color:#46474a;color:#eeeae2}
+.analyzer-page .result-top h2{color:#e7d5ac}
+.analyzer-page .result-panel.inferred .result-top h2{color:#e7d5ac}
+.analyzer-page .chord-reading,.analyzer-page .chord-summary{color:#ded9d0}
+.analyzer-page .chord-summary{background:#222325;border-left-color:#b49b69}
+.analyzer-page .quality-badge{background:#292a2c;color:#d5d0c7}
+.analyzer-page .quality-badge.active{background:#393326;color:#e5d2a4}
+.analyzer-page .quality-badge.approx{background:#3a3325;color:#ead49c}
+.analyzer-page .quality-badge.none{background:#3a2928;color:#e2b7b2}
+.analyzer-page .analysis-explanation{background:#222321;border-color:#46443d;border-left-color:#b49b69}
+.analyzer-page .analysis-explanation-heading,.analyzer-page .analysis-explanation .analysis-note{color:#e6e0d5}
+.analyzer-page .candidate-option{background:#252628;border-color:#454649;color:#eeeae2}
+.analyzer-page .candidate-option span,.analyzer-page .candidate-option small{color:#b7b3aa}
+.analyzer-page .candidate-option strong{color:#e8d6ad}
+.analyzer-page .candidate-option:hover,.analyzer-page .candidate-option.selected{background:#332f25;border-color:#b49b69}
+.analyzer-page .candidate-more-toggle{color:#d0bd91}
+.analyzer-page .play-chord-button{background:#b49b69;border-color:#b49b69;color:#171614}
+.analyzer-page .play-chord-button:hover{background:#c4ad7e}
+.analyzer-page .listen-note,.analyzer-page .audio-status{color:#b7b3aa}
+.analyzer-page .roles-heading h3{color:#eeeae2}
+.analyzer-page .roles-heading span,.analyzer-page .disclaimer{color:#b7b3aa}
+.analyzer-page .voice-card{background:#202123;border-color:#3d3e40;box-shadow:none}
+.analyzer-page .voice-card .voice-note{color:#f2eee6}
+.analyzer-page .voice-card .voice-role,.analyzer-page .voice-toggle,.analyzer-page .voice-toggle-close{color:#d0bd91}
+.analyzer-page .voice-short,.analyzer-page .voice-expanded-row span,.analyzer-page .voice-tip small{color:#b7b3aa}
+.analyzer-page .voice-card[open]{border-color:#8f7c54;box-shadow:0 0 0 1px #8f7c54}
+.analyzer-page .voice-card[open]>summary{background:#292725}
+.analyzer-page .voice-expanded{border-color:#3d3e40}
+.analyzer-page .voice-expanded-row{border-color:#363739}
+.analyzer-page .voice-expanded-row strong,.analyzer-page .voice-tip p{color:#e5e0d6}
+.analyzer-page .voice-tip>b{color:#d0bd91}
+.analyzer-page .insight{background:#222321;border-color:#3d3d39}
+.analyzer-page .insight-number{background:#302d26;color:#e5d2a4}
+.analyzer-page .insight h3{color:#eeeae2}
+.analyzer-page .insight p,.analyzer-page .analysis-note{color:#c3bfb6}
+.analyzer-page .mobile-result:not([hidden]){background:#202123;border-color:#49443a}
+.analyzer-page .mobile-result .step,.analyzer-page .mobile-result strong{color:#e8d6ad}
+.analyzer-page .mobile-result button{background:#b49b69;border-color:#b49b69;color:#171614}
+.analyzer-page .analyzer-notes,.analyzer-page .theory-sources{background:#1a1b1d;border-color:#393a3c}
+.analyzer-page .analyzer-notes>summary,.analyzer-page .theory-sources summary{color:#e8d6ad}
+.analyzer-page .analyzer-note-grid article{background:#222325;border-color:#3d3e40}
+.analyzer-page .analyzer-note-grid h3,.analyzer-page .theory-sources p,.analyzer-page .theory-sources li{color:#e4dfd6}
+.analyzer-page .analyzer-note-grid p{color:#bdb9b1}
+.analyzer-page .analyzer-note-grid article a,.analyzer-page .theory-sources a{color:#d0bd91}
+.analyzer-page .install-callout{background:#1b1c1e;border-color:#3b3c3e}
+.analyzer-page .install-callout h2{color:#eeeae2}
+.analyzer-page .install-callout p,.analyzer-page .about-tool{color:#b7b3aa}
+.analyzer-page .install-button{background:#b49b69;border-color:#b49b69;color:#171614}
+.analyzer-page .install-button:hover{background:#c4ad7e}
+.analyzer-page .about-tool-copy{background:#1b1c1e;border-color:#393a3c}
+.analyzer-page footer{background:#141516;border-top-color:#333436;color:#d7d1c7}
+.analyzer-page .footer-note{color:#b7b3aa}
+.analyzer-page .footer-share{color:#d0bd91}
+.analyzer-page dialog{background:#1b1c1e;color:#eeeae2;border:1px solid #414244;box-shadow:0 20px 70px #0009}
+.analyzer-page dialog::backdrop{background:#000b}
+.analyzer-page dialog h2{color:#f2eee6}
+.analyzer-page dialog ol,.analyzer-page dialog p,.analyzer-page .install-instructions{color:#c3bfb6}
+.analyzer-page .dialog-close{color:#d3c7a6}
+.analyzer-page .dialog-action{background:#b49b69;color:#171614}
+.analyzer-page :focus-visible{outline-color:#d0bd91}
