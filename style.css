@@ -574,3 +574,15 @@ footer{height:62px;font-size:11px}
 .analyzer-page :focus-visible{outline-color:#2563eb}
 @media(prefers-reduced-transparency:reduce){.analyzer-page::before{opacity:.04}}
 @media(max-width:600px){.analyzer-page::before{background-position:68% 48%;background-size:94vw auto;opacity:.045}}
+.analyzer-page .intro-kicker,.guide-kicker{display:flex;align-items:center;gap:9px;margin:0 0 7px;color:#14532d;font-size:12px;font-weight:750;letter-spacing:.08em}
+.analyzer-page .intro-kicker::before,.guide-kicker::before{content:"";display:block;width:22px;height:2px;background:#14532d;border-radius:2px}
+.analyzer-page .intro h1{margin-top:7px;letter-spacing:.015em}
+.analyzer-page .intro p:not(.intro-kicker){max-width:70ch;line-height:1.8}
+.analyzer-page .panel{border-radius:20px;box-shadow:0 4px 16px #1118270b}
+.analyzer-page .section-heading{align-items:center}
+.analyzer-page .note-chip{transition:background-color .16s ease,border-color .16s ease,transform .16s ease}
+.analyzer-page .note-chip:hover{transform:translateY(-1px)}
+.analyzer-page .clear-button,.analyzer-page .play-chord-button,.analyzer-page .mobile-result button{transition:background-color .16s ease,border-color .16s ease,transform .16s ease}
+.analyzer-page .clear-button:hover,.analyzer-page .play-chord-button:hover,.analyzer-page .mobile-result button:hover{transform:translateY(-1px)}
+.guide-kicker{margin:0 0 9px}
+@media(max-width:600px){.analyzer-page .intro-kicker,.guide-kicker{font-size:11px}.analyzer-page .panel{border-radius:16px}}
