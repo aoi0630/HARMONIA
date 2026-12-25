@@ -462,3 +462,114 @@ footer{height:62px;font-size:11px}
 .analyzer-page .dialog-close{color:#d3c7a6}
 .analyzer-page .dialog-action{background:#b49b69;color:#171614}
 .analyzer-page :focus-visible{outline-color:#d0bd91}
+
+/* High-readability palette with a quiet French horn watermark. */
+.analyzer-page{
+  color-scheme:light;
+  --ink:#111827;
+  --muted:#374151;
+  --line:#9ca3af;
+  --paper:#f4f6f3;
+  --white:#ffffff;
+  --green:#14532d;
+  --mint:#e8f3eb;
+  --gold:#704d08;
+  color:var(--ink);
+  background:#f4f6f3;
+  isolation:isolate;
+}
+.analyzer-page::before{
+  content:"";
+  position:fixed;
+  z-index:0;
+  inset:68px 0 0;
+  pointer-events:none;
+  background-image:url("icons/horn-watermark.svg");
+  background-repeat:no-repeat;
+  background-position:center 54%;
+  background-size:min(72vw, 860px) auto;
+  opacity:.10;
+}
+.analyzer-page>.topbar,.analyzer-page>main,.analyzer-page>footer{position:relative;z-index:1}
+.analyzer-page .topbar{background:#fff;border-bottom-color:#9ca3af}
+.analyzer-page .brand,.analyzer-page .intro h1{color:#111827}
+.analyzer-page .text-button,.analyzer-page .suite-nav a{color:#14532d}
+.analyzer-page .intro p,.analyzer-page .hint,.analyzer-page .step{color:#374151}
+.analyzer-page .hint span,.analyzer-page .section-heading h2{color:#111827}
+.analyzer-page .panel{background:#fff;border-color:#9ca3af;box-shadow:0 2px 8px #1118270d}
+.analyzer-page .section-index{background:#e8f3eb;color:#14532d}
+.analyzer-page .clear-button{background:#fff;border-color:#6b7280;color:#111827}
+.analyzer-page .note-chip{background:#f8fafc;border-color:#6b7280;color:#111827}
+.analyzer-page .note-chip small{color:#374151}
+.analyzer-page .note-chip:hover{background:#e8f3eb;border-color:#14532d}
+.analyzer-page .note-chip.selected{background:#14532d;border-color:#14532d;color:#fff;box-shadow:none}
+.analyzer-page .note-chip.selected small{color:#fff}
+.analyzer-page .selected-row,.analyzer-page .candidate-picker,.analyzer-page .sound-empty{background:#f8fafc;border-color:#6b7280}
+.analyzer-page .selected-title,.analyzer-page .candidate-picker-label{color:#111827}
+.analyzer-page .selected-title span:last-child,.analyzer-page .empty{color:#374151}
+.analyzer-page .selected-pill{background:#e8f3eb;color:#14532d}
+.analyzer-page .advanced-controls{border-color:#9ca3af;color:#111827}
+.analyzer-page .advanced-controls summary,.analyzer-page .advanced-grid label{color:#111827}
+.analyzer-page .advanced-controls>p,.analyzer-page .field-note{color:#374151}
+.analyzer-page select,.analyzer-page .root-picker select{background:#fff;border-color:#6b7280;color:#111827}
+.analyzer-page .key-analysis,.analyzer-page .note-source{background:#f8fafc;border-color:#6b7280}
+.analyzer-page .key-analysis .key-label,.analyzer-page .key-analysis>span:last-child,.analyzer-page .note-source legend,.analyzer-page .note-source label{color:#374151}
+.analyzer-page .key-analysis strong{color:#14532d}
+.analyzer-page .note-source input{accent-color:#14532d}
+.analyzer-page .result-top h2,.analyzer-page .result-panel.inferred .result-top h2{color:#14532d}
+.analyzer-page .chord-reading,.analyzer-page .chord-summary{color:#111827}
+.analyzer-page .chord-summary{background:#f8fafc;border-left-color:#14532d}
+.analyzer-page .quality-badge{background:#e5e7eb;color:#111827}
+.analyzer-page .quality-badge.active{background:#dcfce7;color:#14532d}
+.analyzer-page .quality-badge.approx{background:#fef3c7;color:#713f12}
+.analyzer-page .quality-badge.none{background:#fee2e2;color:#7f1d1d}
+.analyzer-page .analysis-explanation{background:#f8fafc;border-color:#6b7280;border-left-color:#14532d}
+.analyzer-page .analysis-explanation-heading,.analyzer-page .analysis-explanation .analysis-note{color:#111827}
+.analyzer-page .candidate-option{background:#fff;border-color:#6b7280;color:#111827}
+.analyzer-page .candidate-option span,.analyzer-page .candidate-option small{color:#374151}
+.analyzer-page .candidate-option strong{color:#14532d}
+.analyzer-page .candidate-option:hover,.analyzer-page .candidate-option.selected{background:#e8f3eb;border-color:#14532d}
+.analyzer-page .candidate-more-toggle{color:#14532d}
+.analyzer-page .play-chord-button{background:#14532d;border-color:#14532d;color:#fff}
+.analyzer-page .play-chord-button:hover{background:#0d3c20}
+.analyzer-page .listen-note,.analyzer-page .audio-status{color:#374151}
+.analyzer-page .roles-heading h3{color:#111827}
+.analyzer-page .roles-heading span,.analyzer-page .disclaimer{color:#374151}
+.analyzer-page .voice-card{background:#fff;border-color:#6b7280;box-shadow:none}
+.analyzer-page .voice-card .voice-note{color:#111827}
+.analyzer-page .voice-card .voice-role,.analyzer-page .voice-toggle,.analyzer-page .voice-toggle-close{color:#14532d}
+.analyzer-page .voice-short,.analyzer-page .voice-expanded-row span,.analyzer-page .voice-tip small{color:#374151}
+.analyzer-page .voice-card[open]{border-color:#14532d;box-shadow:0 0 0 1px #14532d}
+.analyzer-page .voice-card[open]>summary{background:#e8f3eb}
+.analyzer-page .voice-expanded,.analyzer-page .voice-expanded-row{border-color:#9ca3af}
+.analyzer-page .voice-expanded-row strong,.analyzer-page .voice-tip p{color:#111827}
+.analyzer-page .voice-tip>b{color:#14532d}
+.analyzer-page .insight{background:#f8fafc;border-color:#9ca3af}
+.analyzer-page .insight-number{background:#e8f3eb;color:#14532d}
+.analyzer-page .insight h3,.analyzer-page .insight p,.analyzer-page .analysis-note{color:#111827}
+.analyzer-page .mobile-result:not([hidden]){background:#fff;border-color:#6b7280}
+.analyzer-page .mobile-result .step,.analyzer-page .mobile-result strong{color:#14532d}
+.analyzer-page .mobile-result button{background:#14532d;border-color:#14532d;color:#fff}
+.analyzer-page .analyzer-notes,.analyzer-page .theory-sources{background:#fff;border-color:#9ca3af}
+.analyzer-page .analyzer-notes>summary,.analyzer-page .theory-sources summary{color:#14532d}
+.analyzer-page .analyzer-note-grid article{background:#f8fafc;border-color:#9ca3af}
+.analyzer-page .analyzer-note-grid h3,.analyzer-page .theory-sources p,.analyzer-page .theory-sources li{color:#111827}
+.analyzer-page .analyzer-note-grid p{color:#374151}
+.analyzer-page .analyzer-note-grid article a,.analyzer-page .theory-sources a{color:#14532d}
+.analyzer-page .install-callout{background:#fff;border-color:#9ca3af}
+.analyzer-page .install-callout h2{color:#111827}
+.analyzer-page .install-callout p,.analyzer-page .about-tool{color:#374151}
+.analyzer-page .install-button{background:#14532d;border-color:#14532d;color:#fff}
+.analyzer-page .install-button:hover{background:#0d3c20}
+.analyzer-page .about-tool-copy{background:#fff;border-color:#9ca3af;color:#111827}
+.analyzer-page footer{background:#fff;border-top-color:#9ca3af;color:#111827}
+.analyzer-page .footer-note{color:#374151}
+.analyzer-page .footer-share{color:#14532d}
+.analyzer-page dialog{background:#fff;color:#111827;border:1px solid #9ca3af;box-shadow:0 20px 70px #11182733}
+.analyzer-page dialog::backdrop{background:#11182780}
+.analyzer-page dialog h2{color:#111827}
+.analyzer-page dialog ol,.analyzer-page dialog p,.analyzer-page .install-instructions{color:#374151}
+.analyzer-page .dialog-close{color:#374151}
+.analyzer-page .dialog-action{background:#14532d;color:#fff}
+.analyzer-page :focus-visible{outline-color:#2563eb}
+@media(prefers-reduced-transparency:reduce){.analyzer-page::before{opacity:.04}}
