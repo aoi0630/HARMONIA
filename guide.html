@@ -4,35 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f4f6f3">
-  <meta name="description" content="吹奏楽の合奏で和音を合わせる手順を、根音・5度・3度の聴き方から解説。ドイツ音名で和音候補と各音の役割を確認できる無料ツールも紹介します。">
+  <meta name="description" content="吹奏楽の和音を合わせるコツを、根音・5度・3度の順番で図解。音の役割を知り、合奏で響きを整えるためのガイドです。">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://waon-analyzer.pages.dev/guide">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="和音アナライザー">
-  <meta property="og:title" content="吹奏楽で和音を合わせる手順｜根音・5度・3度の聴き方">
-  <meta property="og:description" content="合奏で和音の響きを整えるための聴き方と、和音アナライザーの使い方を紹介します。">
+  <meta property="og:title" content="吹奏楽の和音を合わせる3つの手順｜和音アナライザー">
+  <meta property="og:description" content="根音・5度・3度の順に聴く、合奏で和音を整えるためのガイド。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://waon-analyzer.pages.dev/guide">
   <meta property="og:image" content="https://waon-analyzer.pages.dev/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <title>吹奏楽で和音を合わせる手順｜根音・5度・3度の聴き方</title>
-  <link rel="stylesheet" href="style.css?v=37">
-  <style>
-    .guide-article{max-width:900px;margin:0 auto;color:#111827}
-    .guide-article h1{font-size:clamp(28px,4vw,40px);line-height:1.4;margin:10px 0 14px;color:#111827}
-    .guide-article .lead{font-size:16px;line-height:1.9;color:#374151}
-    .guide-article section{margin-top:30px;padding:22px 24px;background:#fff;border:1px solid #9ca3af;border-left:4px solid #c9ddce;border-radius:14px;box-shadow:0 3px 12px #11182708}
-    .guide-article h2{font-size:21px;margin:0 0 12px;color:#14532d}
-    .guide-article p,.guide-article li{font-size:15px;line-height:1.9;color:#111827}
-    .guide-article ol{padding-left:1.5em}
-    .guide-article li+li{margin-top:8px}
-    .guide-article .note{padding:13px 15px;background:#f8fafc;border:1px solid #9ca3af;border-radius:10px;color:#111827}
-    .guide-article .tool-link{display:inline-flex;margin-top:8px;padding:12px 17px;border-radius:9px;background:#14532d;color:#fff;text-decoration:none;font-weight:700}
-    .guide-article .tool-link:hover{background:#0d3c20}
-    .guide-article a:not(.tool-link){color:#14532d;text-underline-offset:3px}
-    .guide-article footer{margin:30px -28px -70px}
-    @media(max-width:560px){.guide-article section{padding:18px 16px}.guide-article h2{font-size:19px}.guide-article p,.guide-article li{font-size:14px}.guide-article footer{margin:28px -14px -46px}}
-  </style>
+  <title>吹奏楽の和音を合わせる3つの手順｜和音アナライザー</title>
+  <link rel="stylesheet" href="style.css?v=38">
 </head>
 <body class="analyzer-page">
   <header class="topbar">
@@ -40,50 +24,65 @@
     <nav class="suite-nav" aria-label="ページ"><a class="text-button" href="/analyzer">ツールを開く</a></nav>
   </header>
   <main class="guide-article">
-    <p class="guide-kicker">吹奏楽・合奏の音合わせ</p>
-    <h1>吹奏楽で和音を合わせる手順<br>根音・5度・3度の聴き方</h1>
-    <p class="lead">合奏で和音が濁って聞こえるときは、全員がチューナーの同じ数字を目指すだけでなく、音の役割と重なり方を確かめます。ここでは、練習で試しやすい順番を紹介します。</p>
-    <section>
-      <h2>1. まず、和音の根音を確かめる</h2>
-      <p>譜面の調や前後の和音を見ながら、和音の中心になる根音を探します。いちばん低い音が根音とは限りません。転回形では3度や5度が最低音になるため、低音だけで判断せず、譜面と響きの両方を手がかりにします。</p>
-      <p>和音名の候補が複数出る場合は、曲の調や次の和音も見て候補を絞ります。単独の和音だけで決めきれないときは、前後の流れを含めて考えます。</p>
+    <section class="guide-hero" aria-labelledby="guide-title">
+      <p class="guide-kicker">吹奏楽・合奏の音合わせ</p>
+      <h1 id="guide-title">和音を合わせる、<br>3つの聴き方</h1>
+      <p class="lead">全員で一度に直そうとせず、音の役割ごとに聴いてみましょう。土台から順番に重ねると、響きの変化をつかみやすくなります。</p>
     </section>
-    <section>
-      <h2>2. 根音と5度で響きの土台をつくる</h2>
-      <p>根音を安定させ、完全5度と一緒に伸ばして、響きの芯が落ち着くかを聴きます。音量の大きいパートだけが前に出ていないか、低音から高音まで音の重なりが自然かも確認します。</p>
-      <p>一度に全員で音程を直そうとせず、根音と5度、次に3度というように、聞く対象をしぼると変化をつかみやすくなります。</p>
+
+    <nav class="guide-steps" aria-label="和音を合わせる順番">
+      <a class="guide-step" href="#root" style="text-decoration:none">
+        <span class="number">01</span><h2>根音</h2><p>和音の中心を見つける</p>
+      </a>
+      <a class="guide-step" href="#fifth" style="text-decoration:none">
+        <span class="number">02</span><h2>5度</h2><p>響きの土台をそろえる</p>
+      </a>
+      <a class="guide-step" href="#third" style="text-decoration:none">
+        <span class="number">03</span><h2>3度</h2><p>和音の明るさを整える</p>
+      </a>
+    </nav>
+
+    <section class="guide-block" id="root">
+      <div class="guide-block-heading"><span class="number">01</span><h2>根音｜和音の中心を見つける</h2></div>
+      <p>まず譜面の調や前後の和音を見て、中心になる音を探します。</p>
+      <ul>
+        <li>いちばん低い音が、根音とは限りません。</li>
+        <li>転回形では、3度や5度が最低音になることがあります。</li>
+        <li>候補が複数なら、曲の調と次の和音も手がかりにします。</li>
+      </ul>
     </section>
-    <section>
-      <h2>3. 3度で明るさ・暗さを聴く</h2>
-      <p>長三和音では長3度、短三和音では短3度が和音の色を大きく決めます。根音と3度を重ね、うなりや響きのまとまりを聴きます。純正寄りに合わせると長3度を少し低くした方が落ち着く場合がありますが、旋律や和声の進み方によって適した音程は変わります。</p>
-      <p class="note">ピッチの目安は固定の補正値ではありません。曲の流れ、音域、楽器の特性を優先し、合奏の響きを聴きながら調整します。</p>
+
+    <section class="guide-block" id="fifth">
+      <div class="guide-block-heading"><span class="number">02</span><h2>5度｜響きの土台をそろえる</h2></div>
+      <p>根音と完全5度を一緒に伸ばし、音の重なりが落ち着くかを聴きます。</p>
+      <div class="guide-callout"><strong>聴くポイント</strong><p>低音だけが大きく聞こえていないか、音の芯が安定しているかを確かめます。</p></div>
     </section>
-    <section>
-      <h2>和音アナライザーで確認できること</h2>
-      <ol>
-        <li>実際に鳴っている音をドイツ音名で選びます。BはB♭、HはB♮です。</li>
-        <li>和音候補と、根音・3度・5度など各音の役割を見ます。</li>
-        <li>候補が複数なら、曲の調や最低音を指定し、譜面と照らし合わせます。</li>
-        <li>表示を手がかりに、パートごとに音を伸ばして響きを聴きます。</li>
-      </ol>
-      <p>このツールはマイクで音程を測るチューナーではありません。選んだ音名から和音候補を調べます。移調楽器は、譜面の音ではなく実際に鳴る音名に読み替えて入力してください。たとえばB♭管の譜面上のCは、実音ではB（B♭）です。</p>
-      <a class="tool-link" href="/analyzer">和音アナライザーを使う</a>
+
+    <section class="guide-block" id="third">
+      <div class="guide-block-heading"><span class="number">03</span><h2>3度｜和音の色を整える</h2></div>
+      <p>3度は、長三和音・短三和音の明るさや暗さを決める大切な音です。根音と3度を重ねて、うなりや響きのまとまりを聴きます。</p>
+      <div class="guide-callout"><strong>合わせ方の目安</strong><p>ピッチの目安は固定値ではありません。曲の流れ、音域、楽器の特性も考え、合奏全体の響きを聴いて調整します。</p></div>
     </section>
-    <section>
-      <h2>よくある質問</h2>
-      <h3>和音の最低音を根音として入力すればいいですか？</h3>
-      <p>必ずしもそうではありません。転回形では最低音が3度や5度になるため、調や前後の和音と合わせて根音を判断します。</p>
-      <h3>アプリが演奏を自動で聴き取りますか？</h3>
-      <p>自動聴取や録音は行いません。聞こえた音、または譜面から確認した実音を選ぶと、和音候補を表示します。</p>
-      <h3>表示されたピッチに全員が合わせればいいですか？</h3>
-      <p>表示は聴き比べのヒントです。音域や旋律、和声進行によって変わるため、数値のような固定指示としては使わず、合奏の響きを確かめます。</p>
+
+    <section class="guide-block" id="tool">
+      <div class="guide-block-heading"><span class="number">＋</span><h2>ツールで音の役割を確認</h2></div>
+      <div class="guide-tool-steps">
+        <div class="guide-tool-step"><b>1｜鳴っている音を選ぶ</b><span>実音をドイツ音名で選択。BはB♭、HはB♮です。</span></div>
+        <div class="guide-tool-step"><b>2｜和音名と役割を見る</b><span>根音・3度・5度など、各音の役割を確かめます。</span></div>
+        <div class="guide-tool-step"><b>3｜譜面と響きに戻る</b><span>候補が複数なら、調や前後の和音と照らし合わせます。</span></div>
+      </div>
+      <div class="guide-callout"><strong>移調楽器の入力</strong><p>譜面の音ではなく実際に鳴る音で入力します。たとえばB♭管の譜面上のCは、実音ではB（B♭）です。</p></div>
+      <p>このツールは演奏を自動で聴き取るチューナーではありません。選んだ音名から和音候補を調べます。</p>
+      <a class="guide-tool-link" href="/analyzer">和音アナライザーを使う</a>
     </section>
-    <section>
-      <h2>制作者について</h2>
-      <p>吹奏楽を10年以上続けている現役の吹奏楽部大学生が、合奏やパート練習で和音を確かめるために制作しました。音名を選ぶだけで使え、入力した音は端末内で分析します。</p>
-      <p><a href="/analyzer">和音アナライザーのページへ戻る</a></p>
+
+    <section class="guide-faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <details><summary>最低音を根音として入力すればいい？</summary><p>必ずしもそうではありません。転回形では最低音が3度や5度になるため、譜面や前後の和音も見て判断します。</p></details>
+      <details><summary>アプリが演奏を自動で聴き取る？</summary><p>いいえ。聞こえた音や譜面から確認した実音を、自分で選んで使います。</p></details>
+      <details><summary>表示されたピッチに全員が合わせればいい？</summary><p>表示は聴き比べのヒントです。固定指示として使わず、音域や旋律、和声進行に合わせて響きを確かめます。</p></details>
     </section>
   </main>
-  <footer><span>和音アナライザー</span><span class="footer-note">選択した音は端末内で分析します。</span><a class="footer-share" href="/analyzer">ツールを使う</a></footer>
+  <footer><span>和音アナライザー</span><span class="footer-note">音の役割を知って、響きを整える。</span><a class="footer-share" href="/analyzer">ツールを使う</a></footer>
 </body>
 </html>
