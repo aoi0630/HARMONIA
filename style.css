@@ -484,7 +484,7 @@ footer{height:62px;font-size:11px}
   z-index:0;
   inset:68px 0 0;
   pointer-events:none;
-  background-image:url("icons/horn-watermark.svg");
+  background-image:url("icons/horn-watermark.svg?v=3");
   background-repeat:no-repeat;
   background-position:68% 50%;
   background-size:min(62vw, 760px) auto;
