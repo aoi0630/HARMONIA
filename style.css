@@ -593,7 +593,7 @@ br.mobile-title-break{display:none}
 .guide-hero{padding:6px 2px 24px}
 .guide-hero h1{font-family:'YuMincho','Hiragino Mincho ProN',serif;font-size:clamp(30px,4vw,44px);line-height:1.35;margin:8px 0 12px;letter-spacing:.015em;color:#111827}
 .guide-hero .lead{max-width:66ch;margin:0;color:#374151;font-size:16px;line-height:1.85}
-.guide-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 34px}
+.guide-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 34px}
 .guide-step{position:relative;min-height:154px;padding:20px;background:#fff;border:1px solid #9ca3af;border-radius:17px;box-shadow:0 4px 14px #1118270a}
 .guide-step:not(:last-child)::after{content:'→';position:absolute;right:-14px;top:50%;z-index:2;transform:translateY(-50%);width:27px;height:27px;display:grid;place-items:center;border:1px solid #d1d5db;border-radius:50%;background:#f4f6f3;color:#14532d;font-size:15px;font-weight:700}
 .guide-step .number{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#e8f3eb;color:#14532d;font-size:13px;font-weight:800}
@@ -622,4 +622,5 @@ br.mobile-title-break{display:none}
 .guide-faq summary{padding:15px 0;color:#14532d;font-weight:700;cursor:pointer;line-height:1.55}
 .guide-faq details p{margin:0;padding:0 0 15px;color:#1f2937;font-size:14px;line-height:1.75}
 .guide-article footer{margin:32px -28px -70px}
+@media(max-width:760px){.guide-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-step:not(:last-child)::after{display:none}}
 @media(max-width:620px){.guide-hero{padding-bottom:18px}.guide-hero h1{font-size:31px}.guide-hero .lead{font-size:14px}.guide-steps{grid-template-columns:1fr;gap:9px;margin-bottom:23px}.guide-step{min-height:0;padding:15px 16px 15px 58px}.guide-step .number{position:absolute;left:15px;top:16px}.guide-step h2{margin:0 0 3px;font-size:17px}.guide-step p{font-size:13px}.guide-step:not(:last-child)::after{content:'↓';right:14px;top:auto;bottom:-13px;transform:none;width:24px;height:24px}.guide-block{margin-top:13px;padding:18px 16px;border-radius:15px}.guide-block h2{font-size:18px}.guide-block p,.guide-block li{font-size:14px}.guide-callout{grid-template-columns:1fr;gap:5px;padding:12px}.guide-tool-steps{grid-template-columns:1fr;gap:8px}.guide-tool-step{padding:12px 14px}.guide-faq{margin-top:24px}.guide-faq h2{font-size:20px}.guide-article footer{margin:26px -14px -46px}}
